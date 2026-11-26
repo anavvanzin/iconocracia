@@ -69,8 +69,8 @@ for (const locale of locales) {
     await expect(page.locator('#ex-metadata')).toContainText(locale.classification);
     await expect(page.locator('#ex-metadata')).toContainText(locale.legacy);
     await page.locator('#ex-open').click();
-    await expect(page.locator('.ex-record')).toContainText('BR-019');
-    await expect(page.locator('.ex-record')).toContainText(locale.legacy);
+    await expect(page.locator('.ex-layer-section--doc .ex-record')).toContainText('BR-019');
+    await expect(page.locator('.ex-layer-section--reading .ex-record')).toContainText(locale.legacy);
     await page.keyboard.press('Escape');
     await page.locator('#f-pais').selectOption('Brasil');
     const brazil = legacy.filter(item => item.pais === 'Brasil');
@@ -78,6 +78,7 @@ for (const locale of locales) {
     await page.reload();
     await expect(page.locator('#f-regime')).toHaveValue('Contra-alegoria');
     await expect(page.locator('#f-pais')).toHaveValue('Brasil');
+    await expect(page.locator('#result-count')).toContainText(`${brazil.length} ${locale.count} ${items.length}`);
     await page.locator('#q').fill('BR-019');
     await expect(page.locator('#result-count')).toContainText(`1 ${locale.count} ${items.length}`);
     await page.locator('#q').fill('no-matching-record-taxonomy');
