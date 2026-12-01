@@ -480,9 +480,89 @@
           "field": "espelho"
         }
       ]
+    },
+    {
+      "timestamp": "2026-12-01T12:02:03Z",
+      "checked_count": 332,
+      "accessible_count": 332,
+      "average_response_ms": 211,
+      "threshold_ms": 2000,
+      "status": "ok",
+      "top_slowest": [
+        {
+          "id": "SCOUT-569",
+          "title": "Pinturas das quatro estações de Bernardo Pires da Silva (1774) — Ouro Preto",
+          "url": "https://iconocracia.com/assets/acervo/SCOUT-569.webp",
+          "response_ms": 765,
+          "field": "espelho"
+        },
+        {
+          "id": "FR-029",
+          "title": "Emprunt national 1920 (Société centrale des banques de province)",
+          "url": "https://iconocracia.com/assets/acervo/FR-029.webp",
+          "response_ms": 586,
+          "field": "espelho"
+        },
+        {
+          "id": "2b7a1a18-1a29-5703-9264-6012425c65e8",
+          "title": "République Française: 3e Emprunt de la Défense nationale",
+          "url": "https://iconocracia.com/assets/acervo/2b7a1a18-1a29-5703-9264-6012425c65e8.webp",
+          "response_ms": 547,
+          "field": "espelho"
+        },
+        {
+          "id": "FR-077",
+          "title": "[Le Dauphin dans les bras de la Foi entre la Force et la Justice] : [estampe]",
+          "url": "https://iconocracia.com/assets/acervo/FR-077.webp",
+          "response_ms": 508,
+          "field": "espelho"
+        },
+        {
+          "id": "US-009",
+          "title": "The Goddess of Liberty (woman in star-spangled cape)",
+          "url": "https://iconocracia.com/assets/acervo/US-009.webp",
+          "response_ms": 487,
+          "field": "espelho"
+        },
+        {
+          "id": "95844673-a438-57b7-9e87-b81a8628a0f0",
+          "title": "10 Pesos (\\\"Ángel de la Libertad\\\") — winged female allegory of Liberty breaking chains, coup date 11-IX-1973 (KM#210)",
+          "url": "https://iconocracia.com/assets/acervo/95844673-a438-57b7-9e87-b81a8628a0f0.webp",
+          "response_ms": 482,
+          "field": "espelho"
+        },
+        {
+          "id": "DE-WR-1924-50PF",
+          "title": "50 Reichspfennig — Woman Planting Oak Sapling (Weimar 1924)",
+          "url": "https://iconocracia.com/assets/acervo/DE-WR-1924-50PF.webp",
+          "response_ms": 435,
+          "field": "espelho"
+        },
+        {
+          "id": "FR-ASSIGNAT-1792",
+          "title": "Assignat de 400 livres (21 nov. 1792, an premier de la République)",
+          "url": "https://iconocracia.com/assets/acervo/FR-ASSIGNAT-1792.webp",
+          "response_ms": 419,
+          "field": "espelho"
+        },
+        {
+          "id": "FR-050",
+          "title": "Figures allégories de Vertus et de l'Ancien Testament : Enoch, allégorie de la Diligence, Mathusalem et allégorie de la Justice",
+          "url": "https://iconocracia.com/assets/acervo/FR-050.webp",
+          "response_ms": 399,
+          "field": "espelho"
+        },
+        {
+          "id": "FR-064",
+          "title": "[Gerechtigkeit; Justice]",
+          "url": "https://iconocracia.com/assets/acervo/FR-064.webp",
+          "response_ms": 399,
+          "field": "espelho"
+        }
+      ]
     }
   ],
-  "last_run": "2026-11-01T12:01:35Z",
-  "last_average_response_ms": 270,
+  "last_run": "2026-12-01T12:02:03Z",
+  "last_average_response_ms": 211,
   "last_status": "ok"
 }
