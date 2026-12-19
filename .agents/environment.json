@@ -1,0 +1,9 @@
+{
+  "install": "if [ \"$(git rev-parse --is-shallow-repository 2>/dev/null || echo false)\" = \"true\" ]; then git fetch --unshallow --quiet || true; fi && npm ci --no-audit --no-fund && python3 -m pip install --quiet --no-input \"jsonschema==4.23.0\" && PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT=120000 npx --no-install playwright install chromium",
+  "terminals": [
+    {
+      "name": "Wrangler Dev",
+      "command": "WRANGLER_SEND_METRICS=false npx --no-install wrangler dev --port 8787"
+    }
+  ]
+}
