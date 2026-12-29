@@ -55,3 +55,21 @@ test('Italian Foundry displays the ten levers without changing the manifest', as
   await expect(page.locator('#jogo-etapa-nome')).toHaveText('Fondativo');
   await expect(page.locator('#jogo-acao')).toHaveText('AVVIA LA FONDERIA');
 });
+
+test('Italian comparison includes translated media and access to individual records', async ({ page }) => {
+  await page.goto('/it/acervo?comparar=BR-005,BR-003');
+  await expect(page.locator('#compare-dialog-title')).toHaveText('Confronto tra opere');
+  await expect(page.locator('.ex-compare-dialog')).toContainText('Olio su tela');
+  await expect(page.locator('.ex-compare-dialog')).toContainText('Apri la scheda completa');
+});
+
+test('All language controls fit in the header', async ({ page, isMobile }) => {
+  if (!isMobile) await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/it/acervo');
+  await expect(page.locator('#result-count')).toContainText('337 di 337');
+  const fits = await page.locator('.ex-header').evaluate(async header => {
+    await document.fonts.ready;
+    return header.scrollWidth <= header.clientWidth + 1;
+  });
+  expect(fits).toBe(true);
+});

@@ -462,7 +462,7 @@
     // A descrição extensa e a citação são preservadas integralmente na ficha.
     $('#ex-description').textContent = selected.instituicao || localLabel('Instituição não informada');
     $('#ex-source').href = selected.fonte_url || '';
-    const docLayer = [[tr('País', 'Country'), localLabel(selected.pais)], [tr('Data', 'Date'), selected.data], [tr('Tipo de obra', 'Work type'), localLabel(typeOf(selected))], [tr('Suporte', 'Medium'), selected.suporte]];
+    const docLayer = [[tr('País', 'Country'), localLabel(selected.pais)], [tr('Data', 'Date'), selected.data], [tr('Tipo de obra', 'Work type'), localLabel(typeOf(selected))], [tr('Suporte', 'Medium'), localLabel(selected.suporte)]];
     const readLayer = [
       [tr('Filtro da tese', 'Thesis filter'), inThesisStrand(selected) ? tr('Mármore à Margem · Brasil (1822–1922)', 'Mármore à Margem · Brazil (1822–1922)') : tr('Fora do filtro · atlas Mnemosyne Viva', 'Outside the filter · Mnemosyne Viva atlas')],
       [tr('Classificação catalogada', 'Cataloged classification'), classificationLabel(selected.regime)],
@@ -544,8 +544,8 @@
         [tr('País', 'Country'), localLabel(selected.pais)],
         [tr('Data', 'Date'), selected.data],
         [tr('Instituição', 'Institution'), selected.instituicao],
-        [tr('Suporte', 'Medium'), selected.suporte],
-        [tr('Direitos', 'Rights'), selected.direitos],
+        [tr('Suporte', 'Medium'), localLabel(selected.suporte)],
+        [tr('Direitos', 'Rights'), localLabel(selected.direitos)],
         [tr('Crédito da reprodução', 'Reproduction credit'), selected.credito],
         [tr('Nota curatorial', 'Curatorial note'), selected.notas_curatoriais],
         [tr('Citação', 'Citation'), selected.citacao],
@@ -644,7 +644,7 @@
               node('span', 'ex-claim-type', claimTypeLabel(claim.claim_type)),
               node('span', `ex-status-pill ex-status-pill--${claim.status === 'supported' ? 'supported' : 'tentative'}`, claimStatusLabel(claim.status)),
             );
-            li.append(meta, node('p', 'ex-claim-text', claim.claim_text));
+            li.append(meta, node('p', 'ex-claim-text', localLabel(claim.claim_text)));
             claimsUl.append(li);
           });
           panBox.append(claimsUl);
@@ -772,7 +772,7 @@
       const rank = (item) => { const index = featured.indexOf(item.id); return index < 0 ? featured.length : index; };
       items = context.items.slice().sort((a, b) => rank(a) - rank(b));
       items.forEach((item) => {
-        item._hay = normalize([item.id, ...(globalThis.IconocraciaIT ? [localLabel(item.pais), localLabel(typeOf(item)), classificationLabel(item.regime)] : []), item.titulo, item.autoria, item.pais, item.data, item.instituicao, item.suporte, ...(item.motivos || [])].join(' '));
+        item._hay = normalize([item.id, ...(globalThis.IconocraciaIT ? [localLabel(item.pais), localLabel(typeOf(item)), localLabel(item.suporte), classificationLabel(item.regime)] : []), item.titulo, item.autoria, item.pais, item.data, item.instituicao, item.suporte, ...(item.motivos || [])].join(' '));
       });
       Object.values(fields).filter((field) => field.tagName === 'SELECT').forEach((field) => {
         field.replaceChildren(field.options[0]);

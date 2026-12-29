@@ -121,7 +121,7 @@ export function criarRender(refs) {
     refs.loteMeta.textContent = [
       estado.lote.year ? String(estado.lote.year) : null,
       localLabel(estado.lote.pais),
-      estado.lote.suporte,
+      localLabel(estado.lote.suporte),
     ].filter(Boolean).join(' · ');
     refs.tempo.textContent = tempoTexto(estado.tempoRestante);
     refs.tempo.dataset.critico = estado.tempoRestante <= 15 ? '1' : '0';
@@ -212,7 +212,7 @@ export function criarRender(refs) {
       elemento(
         'p',
         'jogo-dossie__meta',
-        [lote.year ? String(lote.year) : null, localLabel(lote.pais), lote.suporte, localLabel(lote.regime)]
+        [lote.year ? String(lote.year) : null, localLabel(lote.pais), localLabel(lote.suporte), localLabel(lote.regime)]
           .filter(Boolean).join(' · '),
       ),
     );
@@ -273,7 +273,7 @@ export function criarRender(refs) {
       link.rel = 'noopener';
       fonte.append(link);
     }
-    if (localLabel(lote.direitos)) fonte.append(elemento('p', 'jogo-dossie__direitos', localLabel('Direitos: ') + localLabel(lote.direitos)));
+    if (lote.direitos) fonte.append(elemento('p', 'jogo-dossie__direitos', localLabel('Direitos: ') + localLabel(lote.direitos)));
     corpo.append(fonte);
 
     const codificacao = elemento('section', 'jogo-dossie__secao');
@@ -350,7 +350,7 @@ export function criarRender(refs) {
         elemento(
           'p',
           'jogo-aviso__texto',
-          [estado.lote.year ? String(estado.lote.year) : null, localLabel(estado.lote.pais), estado.lote.suporte]
+          [estado.lote.year ? String(estado.lote.year) : null, localLabel(estado.lote.pais), localLabel(estado.lote.suporte)]
             .filter(Boolean).join(' · '),
         ),
       );
