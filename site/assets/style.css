@@ -1959,7 +1959,7 @@ html[data-theme="noite"] .ex-layer-section--reading {
   margin-top: 1.5rem; margin-bottom: 1rem;
 }
 .atlas-lens-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
   gap: 24px; padding: 20px 22px;
   background: var(--ex-reading); border: 1px solid var(--ex-line); border-radius: 4px;
 }

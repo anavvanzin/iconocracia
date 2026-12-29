@@ -243,6 +243,7 @@
     if (activeConstellation) url.searchParams.set('constelacao', activeConstellation.slug);
     url.searchParams.delete('buscar');
     history.replaceState(null, '', url);
+    document.dispatchEvent(new Event('iconocracia:url'));
   }
   function filterItems() {
     const query = normalize(fields.q.value);

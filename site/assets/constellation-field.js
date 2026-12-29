@@ -107,19 +107,24 @@
   });
 
   // Keep the current work, comparison and filters when switching editions.
-  document.addEventListener('click', event => {
-    const link = event.target.closest?.('a.ex-lang[hreflang]');
-    if (!link) return;
-    const dest = new URL(link.href, location.href);
-    if (dest.origin !== location.origin) return;
+  function syncLanguageLinks() {
+    const links = document.querySelectorAll?.('a.ex-lang[hreflang]');
+    if (!links?.length) return;
     const query = new URLSearchParams(location.search);
-    dest.search = '';
-    for (const key of ['item', 'comparar', 'recorte', 'visao', 'q', 'pais', 'tipo', 'regime', 'periodo', 'constelacao', 'slug', 'lote']) {
-      if (query.has(key)) dest.searchParams.set(key, query.get(key));
+    for (const link of links) {
+      const dest = new URL(link.href, location.href);
+      if (dest.origin !== location.origin) continue;
+      dest.search = '';
+      for (const key of ['item', 'comparar', 'recorte', 'visao', 'q', 'pais', 'tipo', 'regime', 'periodo', 'constelacao', 'slug', 'lote']) {
+        if (query.has(key)) dest.searchParams.set(key, query.get(key));
+      }
+      if (link.hreflang === 'pt-BR') dest.searchParams.set('lang', 'pt');
+      link.href = dest.href;
     }
-    if (link.hreflang === 'pt-BR') dest.searchParams.set('lang', 'pt');
-    link.href = dest.href;
-  });
+  }
+  syncLanguageLinks();
+  document.addEventListener('iconocracia:url', syncLanguageLinks);
+  window.addEventListener?.('popstate', syncLanguageLinks);
 
   /* ── campo constelacional ── */
   const stage = document.querySelector('.home-constellation');

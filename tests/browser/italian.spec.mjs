@@ -20,7 +20,11 @@ test('Italian filters preserve the thesis scope across editions', async ({ page 
   await expect(count).toContainText('53 di 337 schede');
   await expect(page.locator('#f-pais option[value="Brasil"]')).toHaveText('Brasile');
   await expect(page.locator('#ex-metadata')).toContainText('Filtro della tesi');
-  await page.locator('a.ex-lang[hreflang="en"]').click();
+  const english = page.locator('a.ex-lang[hreflang="en"]');
+  await expect(english).toHaveAttribute('href', /recorte=tese/);
+  await page.locator('#f-pais').selectOption('Brasil');
+  await expect(english).toHaveAttribute('href', /pais=Brasil/);
+  await english.click();
   await expect(page.locator('#result-count')).toContainText('53 of 337 records');
   await page.locator('a.ex-lang[hreflang="it"]').click();
   await expect(count).toContainText('53 di 337 schede');
@@ -72,4 +76,13 @@ test('All language controls fit in the header', async ({ page, isMobile }) => {
     return header.scrollWidth <= header.clientWidth + 1;
   });
   expect(fits).toBe(true);
+});
+
+test('Italian atlas and plates fit narrow screens', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  for (const path of ['/it/', '/it/nachleben']) {
+    await page.goto(path);
+    if (path === '/it/') await expect(page.locator('#atlas-lens')).toContainText('Fondativo');
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  }
 });

@@ -74,6 +74,7 @@
       if (pinnedIds.length) url.searchParams.set('comparar', pinnedIds.join(','));
       else url.searchParams.delete('comparar');
       history.replaceState(null, '', url);
+      document.dispatchEvent(new Event('iconocracia:url'));
     }
 
     function setItems(items, initialParam) {
