@@ -26,7 +26,7 @@ const EN_ROUTES = [
   { path: '/en/constelacoes', marker: 'Constellations' },
   { path: '/en/jogo', marker: 'FOUNDRY' },
   { path: '/en/nachleben', marker: 'Bilderatlas · Tafeln I–V' },
-  { path: '/en/marmore-a-margem', marker: 'Female Allegories and Legal Legitimacy in Brazil (1822–1922)' },
+  { path: '/en/marmore-a-margem', marker: 'Female Allegories in Brazil (1822–1922)' },
 ];
 
 test('English clean routes serve native English HTML with editorial cache', async () => {
@@ -118,5 +118,29 @@ test('bidirectional hreflang links exist between PT and EN routes', async () => 
       enHtml.includes(`hreflang="pt-BR" href="${origin}${pair.pt === '/' ? '/' : pair.pt}"`),
       `${pair.en} must link to Portuguese alternate`
     );
+  }
+});
+
+test('The research project, transnational atlas and thesis remain distinct in PT, EN and the language toggle', async () => {
+  for (const { path } of EN_ROUTES) {
+    const ptPath = path.slice(3) || '/';
+    const [pt, en] = await Promise.all([ptPath, path].map(async route => {
+      const response = await worker.fetch(new Request(origin + route), env);
+      assert.equal(response.status, 200, route);
+      return response.text();
+    }));
+    const englishFooter = 'Transnational atlas of the ICONOCRACIA research project. The doctoral thesis Mármore à Margem';
+    assert.ok(pt.includes('Atlas transnacional do projeto de pesquisa ICONOCRACIA. A tese Mármore à Margem'), ptPath);
+    assert.ok(pt.includes('data-en="' + englishFooter), ptPath);
+    assert.ok(en.includes(englishFooter), path);
+    for (const page of [pt, en]) {
+      const text = page.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+      assert.doesNotMatch(text, /(?:projeto|project) Mnemosyne Viva|Mnemosyne Viva (?:\([^)]*\) )?(?:is a long-term research project|é um projeto de pesquisa)|tese (?:de doutorado )?ICONOCRACIA/i);
+    }
+    if (['/', '/sobre', '/marmore-a-margem'].includes(ptPath)) {
+      for (const page of [pt, en]) {
+        assert.ok(page.includes('Mármore à Margem: Alegorias femininas no Brasil (1822–1922)'), path);
+      }
+    }
   }
 });
