@@ -86,3 +86,15 @@ test('Italian atlas and plates fit narrow screens', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   }
 });
+
+test('Italian search terms keep their matches across languages', async ({ page, request }) => {
+  const catalog = await (await request.get('/data/acervo.json')).json();
+  const expected = catalog.filter(item => item.regime === 'Fundacional').length;
+  await page.goto('/it/acervo?q=Fondativo');
+  const count = page.locator('#result-count');
+  await expect(count).toContainText(expected + ' di ' + catalog.length);
+  await page.locator('a.ex-lang[hreflang="en"]').click();
+  await expect(count).toContainText(expected + ' of ' + catalog.length);
+  await page.goto('/acervo?q=Fondativo&lang=pt');
+  await expect(count).toContainText(expected + ' de ' + catalog.length);
+});

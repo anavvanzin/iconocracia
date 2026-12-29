@@ -772,8 +772,16 @@
       const featured = ['BR-009', 'US-008', 'FR-005', 'BR-005', 'FR-008'];
       const rank = (item) => { const index = featured.indexOf(item.id); return index < 0 ? featured.length : index; };
       items = context.items.slice().sort((a, b) => rank(a) - rank(b));
+      // Index the same terms in every edition so a shared q= keeps its matches.
+      const aliases = globalThis.IconocraciaArchiveTerms ?? {};
+      const regimes = { Fundacional: 'Foundational', Normativo: 'Normative', Militar: 'Military', 'Contra-alegoria': 'Counter-allegory' };
       items.forEach((item) => {
-        item._hay = normalize([item.id, ...(globalThis.IconocraciaIT ? [localLabel(item.pais), localLabel(typeOf(item)), localLabel(item.suporte), classificationLabel(item.regime)] : []), item.titulo, item.autoria, item.pais, item.data, item.instituicao, item.suporte, ...(item.motivos || [])].join(' '));
+        const terms = [item.pais, item.suporte, typeOf(item), item.regime];
+        item._hay = normalize([
+          item.id, item.titulo, item.autoria, item.data, item.instituicao, ...(item.motivos || []),
+          ...terms, ...terms.map(term => Object.hasOwn(aliases, term) ? aliases[term] : ''),
+          regimes[item.regime] || '',
+        ].join(' '));
       });
       Object.values(fields).filter((field) => field.tagName === 'SELECT').forEach((field) => {
         field.replaceChildren(field.options[0]);
