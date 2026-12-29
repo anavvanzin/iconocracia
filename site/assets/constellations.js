@@ -174,7 +174,7 @@
       }
       return;
     }
-    document.title = `${definition.title} · Mnemosyne Viva · Iconocracia`;
+    document.title = `${definition.title} · Mnemosyne Viva`;
     intro.replaceChildren(biNode('p', 'eyebrow', 'Constelação curatorial', 'Curatorial constellation'), node('h1', '', definition.title), node('p', 'constellation-period', definition.subtitle || ''), node('p', 'constellation-deck', definition.introduction || ''));
     if (typeof definition.method_note === 'string' && definition.method_note.trim()) intro.append(node('p', 'ex-method-note', definition.method_note));
     const byId = new Map(items.map(item => [item.id, item]));

@@ -208,7 +208,7 @@
         const rows = [
           [tr('País e data', 'Country & date'), [item.pais, item.data].filter(Boolean).join(', ')],
           [tr('Suporte', 'Medium'), item.suporte || '—'],
-          [tr('Recorte', 'Strand'), inThesisStrand(item) ? tr('Mármore à Margem (1822–1922)', 'Mármore à Margem (1822–1922)') : tr('Atlas comparativo', 'Comparative atlas')],
+          [tr('Filtro da tese', 'Thesis filter'), inThesisStrand(item) ? tr('Mármore à Margem (1822–1922)', 'Mármore à Margem (1822–1922)') : tr('Fora do filtro · Mnemosyne Viva', 'Outside the filter · Mnemosyne Viva')],
           [tr('Classificação catalogada', 'Catalogued classification'), classificationLabel(item.regime)],
         ];
         for (const [k, v] of rows) {

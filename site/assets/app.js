@@ -263,8 +263,8 @@
       if (activeStrand === 'tese') {
         strandContext.hidden = false;
         strandContext.innerHTML = tr(
-          '<span>Recorte Doutoral Ativo</span> · <em>Mármore à Margem (Brasil, 1822–1922) · In marmore regnat, in iure tacet</em> · <a href="marmore-a-margem.html">Ler ensaio do recorte →</a>',
-          '<span>Active Doctoral Strand</span> · <em>Mármore à Margem (Brazil, 1822–1922) · In marmore regnat, in iure tacet</em> · <a href="/en/marmore-a-margem">Read strand essay →</a>'
+          '<span>Filtro da tese ativo</span> · <em>Mármore à Margem (Brasil, 1822–1922) · In marmore regnat, in iure tacet</em> · <a href="marmore-a-margem.html">Ler ensaio sobre a tese →</a>',
+          '<span>Thesis filter active</span> · <em>Mármore à Margem (Brazil, 1822–1922) · In marmore regnat, in iure tacet</em> · <a href="/en/marmore-a-margem">Read the thesis essay →</a>'
         );
       } else {
         strandContext.hidden = true;
@@ -274,8 +274,8 @@
     $('#result-count').textContent = activeConstellation
       ? filtered.length + tr(' de ', ' of ') + scoped.length + tr(' obras · ', ' works · ') + activeConstellation.title
       : activeStrand === 'tese'
-        ? filtered.length + tr(' de ', ' of ') + items.length + tr(' registros · Mármore à Margem (Brasil, 1822–1922)', ' records · Marble at the Margin (Brazil, 1822–1922)')
-        : filtered.length + tr(' de ', ' of ') + items.length + tr(' registros · recorte do acervo', ' records · collection selection');
+        ? filtered.length + tr(' de ', ' of ') + items.length + tr(' registros · Mármore à Margem (Brasil, 1822–1922)', ' records · Mármore à Margem (Brazil, 1822–1922)')
+        : filtered.length + tr(' de ', ' of ') + items.length + tr(' registros · atlas Mnemosyne Viva', ' records · Mnemosyne Viva atlas');
     $('#clear-filters').hidden = !Object.values(fields).some((el) => el.value) && !activeStrand;
     renderStrip();
     if (view === 'grade') renderGrid();
@@ -376,7 +376,7 @@
       `  author = {${author}},`,
       `  year = {${year}},`,
       `  howpublished = {${item.suporte || 'Registro iconográfico'} · ${inst}},`,
-      `  note = {Mnemosyne Viva (ICONOCRACIA), registro ${item.id}},`,
+      `  note = {${tr('Mnemosyne Viva, atlas do projeto ICONOCRACIA, registro', 'Mnemosyne Viva, atlas of the ICONOCRACIA project, record')} ${item.id}},`,
       `  url = {${url}}`,
       `}`,
     ].join('\n');
@@ -463,7 +463,7 @@
     $('#ex-source').href = selected.fonte_url || '';
     const docLayer = [[tr('País', 'Country'), selected.pais], [tr('Data', 'Date'), selected.data], [tr('Tipo de obra', 'Work type'), typeOf(selected)], [tr('Suporte', 'Medium'), selected.suporte]];
     const readLayer = [
-      [tr('Recorte no atlas', 'Atlas strand'), inThesisStrand(selected) ? tr('Mármore à Margem · Brasil (1822–1922)', 'Marble at the Margin · Brazil (1822–1922)') : tr('Atlas comparativo transnacional', 'Transnational comparative atlas')],
+      [tr('Filtro da tese', 'Thesis filter'), inThesisStrand(selected) ? tr('Mármore à Margem · Brasil (1822–1922)', 'Mármore à Margem · Brazil (1822–1922)') : tr('Fora do filtro · atlas Mnemosyne Viva', 'Outside the filter · Mnemosyne Viva atlas')],
       [tr('Classificação catalogada', 'Cataloged classification'), classificationLabel(selected.regime)],
     ];
     $('#ex-metadata').append(
@@ -575,7 +575,7 @@
         node('dd', 'ex-layer-note', tr('Enquadramento analítico situado no atlas Mnemosyne Viva', 'Situated analytical framing in the Mnemosyne Viva atlas'))
       );
       for (const [label, value] of [
-        [tr('Recorte no atlas', 'Atlas strand'), inThesisStrand(selected) ? tr('Mármore à Margem · Brasil (1822–1922)', 'Marble at the Margin · Brazil (1822–1922)') : tr('Atlas comparativo transnacional', 'Transnational comparative atlas')],
+        [tr('Filtro da tese', 'Thesis filter'), inThesisStrand(selected) ? tr('Mármore à Margem · Brasil (1822–1922)', 'Mármore à Margem · Brazil (1822–1922)') : tr('Fora do filtro · atlas Mnemosyne Viva', 'Outside the filter · Mnemosyne Viva atlas')],
         [tr('Classificação catalogada', 'Cataloged classification'), classificationLabel(selected.regime)],
         [tr('Descrição', 'Description'), selected.descricao],
       ]) {

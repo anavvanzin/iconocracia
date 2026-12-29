@@ -191,7 +191,7 @@
         'btn btn-primary',
         act.id === 'sobrevidas'
           ? tr('Ver todos os registros do Brasil no acervo ↗', 'View all Brazilian records in the archive ↗')
-          : tr('Explorar os 53 itens do recorte Brasil (1822–1922) ↗', 'Explore all 53 items of the Brazil (1822–1922) strand ↗'),
+          : tr('Explorar os 53 registros do filtro da tese (Brasil, 1822–1922) ↗', 'Explore the 53 records in the thesis filter (Brazil, 1822–1922) ↗'),
       );
       allLink.href = act.id === 'sobrevidas' ? archiveUrl('pais=Brasil') : archiveUrl('recorte=tese');
       foot.append(allLink);
