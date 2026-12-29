@@ -16,22 +16,23 @@ const env = { ASSETS: { async fetch(request) {
   }
 } } };
 
-test('Italian introduction is a standalone canonical route', async () => {
+test('Italian home keeps its canonical route and aliases', async () => {
   const page = await worker.fetch(new Request(origin + '/it/'), env);
   assert.equal(page.status, 200);
   assert.match(page.headers.get('Content-Type'), /text\/html/);
   const html = await page.text();
-  assert.match(html, /<html lang="it">/);
+  assert.match(html, /<html lang="it" data-lang="it">/);
   assert.match(html, /rel="canonical" href="https:\/\/iconocracia\.com\/it\/"/);
-  assert.match(html, /href="\/acervo" hreflang="pt-BR"/);
-  assert.doesNotMatch(html, /\b145\b/);
+  assert.match(html, /href="\/it\/acervo"/);
+  assert.doesNotMatch(html.replace(/<[^>]+>/g, ' '), /\b145\b/);
   for (const path of ['/it', '/it.html', '/it/index', '/it/index.html']) {
     const alias = await worker.fetch(new Request(origin + path + '?test=1'), env);
     assert.equal(alias.status, 308, path);
     assert.equal(alias.headers.get('Location'), origin + '/it/?test=1');
   }
-  const unknown = await worker.fetch(new Request(origin + '/it/acervo'), env);
+  const unknown = await worker.fetch(new Request(origin + '/it/inesistente'), env);
   assert.equal(unknown.status, 404);
+  assert.match(await unknown.text(), /Pagina non trovata/);
 });
 
 test('sitemap includes Italian introduction without replacing existing routes', async () => {
@@ -43,7 +44,9 @@ test('sitemap includes Italian introduction without replacing existing routes', 
 test('Italian introduction distinguishes the research project, atlas and thesis in the page and its previews', async () => {
   const page = await worker.fetch(new Request(origin + '/it/'), env);
   const html = await page.text();
-  const body = html.split('<body>')[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
+  assert.ok(html.includes('href="/it/presentazione"'));
+  const intro = await worker.fetch(new Request(origin + '/it/presentazione'), env);
+  const body = (await intro.text()).split('<body>')[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ');
   assert.match(body, /ICONOCRACIA è il mio progetto di ricerca/);
   assert.match(body, /Mnemosyne Viva è l’atlante transnazionale/);
   assert.match(body, /tesi di dottorato, Mármore à Margem/);
@@ -56,5 +59,33 @@ test('Italian introduction distinguishes the research project, atlas and thesis 
     assert.match(description, /tesi Mármore à Margem/);
   }
   assert.doesNotMatch(html, /ICONOCRACIA · Atlante di iconografia giuridica/i);
-  assert.match(html, /href="\/marmore-a-margem" hreflang="pt-BR"/);
+  assert.match(html, /href="\/it\/marmore-a-margem"/);
+});
+test('Italian edition covers each shared route and links to its language counterparts', async () => {
+  const get = path => worker.fetch(new Request(origin + path), env);
+  const xml = await (await get('/sitemap.xml')).text();
+  for (const slug of ['', 'acervo', 'constelacoes', 'marmore-a-margem', 'nachleben', 'jogo', 'sobre', 'presentazione']) {
+    const path = '/it/' + slug;
+    assert.ok(xml.includes('<loc>' + origin + path + '</loc>'), path);
+    const response = await get(path);
+    assert.equal(response.status, 200);
+    const html = await response.text();
+    assert.ok(html.includes('rel="canonical" href="' + origin + path + '"'));
+    if (slug) {
+      const slash = await get(path + '/?item=BR-005');
+      assert.equal(slash.status, 308);
+      assert.equal(slash.headers.get('location'), origin + path + '?item=BR-005');
+      assert.equal((await get(path + '.html')).status, 200);
+    }
+    if (slug === 'presentazione') continue;
+    assert.match(html, /<html lang="it" data-lang="it">/);
+    assert.ok(html.includes('Atlante transnazionale del progetto di ricerca ICONOCRACIA. La tesi di dottorato Mármore à Margem'), path);
+    for (const other of ['/' + slug, slug ? '/en/' + slug : '/en']) {
+      const counterpart = await (await get(other)).text();
+      assert.ok(counterpart.includes('hreflang="it" href="' + origin + path + '"'), other);
+      assert.ok(counterpart.includes('href="' + path + '" hreflang="it"'), other);
+      assert.ok(html.includes('href="' + other + '" hreflang='), path);
+    }
+  }
+  for (const path of ['/it/data/stats.json', '/it/assets/app.js']) assert.equal((await get(path)).status, 200);
 });

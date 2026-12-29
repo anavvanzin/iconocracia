@@ -1959,7 +1959,7 @@ html[data-theme="noite"] .ex-layer-section--reading {
   margin-top: 1.5rem; margin-bottom: 1rem;
 }
 .atlas-lens-grid {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr));
   gap: 24px; padding: 20px 22px;
   background: var(--ex-reading); border: 1px solid var(--ex-line); border-radius: 4px;
 }
@@ -2168,3 +2168,20 @@ html[data-theme="noite"] .lm-track--marble {
 .rl-col p { margin: 0; font-size: .95rem; line-height: 1.5; }
 .rl-foot { margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--ex-line); }
 
+
+/* Three editions. Keep the language links next to the theme control. */
+.ex-header { flex-wrap:wrap; gap:8px 16px; }
+.ex-header nav { flex-wrap:wrap; gap:8px 20px; }
+.ex-header .ex-lang, .ex-header .ex-night, .ex-header .ex-search-shortcut {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:44px; min-height:44px; padding-inline:8px;
+}
+@media (max-width:1350px) {
+  .ex-header nav { order:3; flex-basis:100%; justify-content:flex-start; }
+}
+@media (max-width:580px) {
+  .ex-header { column-gap:0; }
+  .ex-header .ex-brand { flex-basis:100%; padding-bottom:4px; }
+  .ex-header .ex-night { border-left:0; }
+  .ex-header nav { gap:4px 16px; }
+}

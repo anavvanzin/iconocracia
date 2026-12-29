@@ -10,6 +10,7 @@
   const toggle = document.getElementById('night-toggle');
   const langToggle = document.getElementById('lang-toggle');
 
+  const italian = root.lang === 'it';
   function currentLang() {
     return root.getAttribute('data-lang') === 'en' ? 'en' : 'pt';
   }
@@ -23,14 +24,14 @@
     if (toggle) {
       const en = currentLang() === 'en';
       const label = toggle.querySelector('[data-theme-label]');
-      const text = nightMode ? (en ? 'DAY' : 'DIA') : (en ? 'NIGHT' : 'NOITE');
+      const text = italian ? (nightMode ? 'GIORNO' : 'NOTTE') : nightMode ? (en ? 'DAY' : 'DIA') : (en ? 'NIGHT' : 'NOITE');
       if (label) {
         label.textContent = text;
       } else {
         toggle.textContent = text;
       }
       toggle.setAttribute('aria-pressed', String(nightMode));
-      toggle.setAttribute('aria-label', nightMode ? (en ? 'Switch to day mode' : 'Alternar para modo dia') : (en ? 'Switch to night mode' : 'Alternar para modo noite'));
+      toggle.setAttribute('aria-label', italian ? (nightMode ? 'Passa alla modalità diurna' : 'Passa alla modalità notturna') : nightMode ? (en ? 'Switch to day mode' : 'Alternar para modo dia') : (en ? 'Switch to night mode' : 'Alternar para modo noite'));
     }
   }
 
@@ -72,6 +73,7 @@
     try { return localStorage.getItem(MODE_KEY); } catch { return null; }
   })();
   const initialLang = (() => {
+    if (italian) return 'it';
     try {
       const param = new URLSearchParams(location.search).get('lang');
       if (param === 'en' || param === 'pt') {
@@ -103,6 +105,26 @@
     try { localStorage.setItem(LANG_KEY, next); } catch { /* sem armazenamento */ }
     applyLang(next, true);
   });
+
+  // Keep the current work, comparison and filters when switching editions.
+  function syncLanguageLinks() {
+    const links = document.querySelectorAll?.('a.ex-lang[hreflang]');
+    if (!links?.length) return;
+    const query = new URLSearchParams(location.search);
+    for (const link of links) {
+      const dest = new URL(link.href, location.href);
+      if (dest.origin !== location.origin) continue;
+      dest.search = '';
+      for (const key of ['item', 'comparar', 'recorte', 'visao', 'q', 'pais', 'tipo', 'regime', 'periodo', 'constelacao', 'slug', 'lote']) {
+        if (query.has(key)) dest.searchParams.set(key, query.get(key));
+      }
+      if (link.hreflang === 'pt-BR') dest.searchParams.set('lang', 'pt');
+      link.href = dest.href;
+    }
+  }
+  syncLanguageLinks();
+  document.addEventListener('iconocracia:url', syncLanguageLinks);
+  window.addEventListener?.('popstate', syncLanguageLinks);
 
   /* ── campo constelacional ── */
   const stage = document.querySelector('.home-constellation');

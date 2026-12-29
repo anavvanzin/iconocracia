@@ -13,6 +13,8 @@
 
 const BASE_URL = 'https://iconocracia.com';
 
+const ITALIAN_PAGES = ['acervo', 'sobre', 'constelacoes', 'marmore-a-margem', 'jogo', 'nachleben', 'presentazione'].map(name => '/it/' + name);
+
 /** Routes that own a real static page in site/. */
 const KNOWN_ROUTES = new Set([
   '/',
@@ -32,6 +34,7 @@ const KNOWN_ROUTES = new Set([
   '/en/nachleben',
   '/en/marmore-a-margem',
   '/it',
+  ...ITALIAN_PAGES,
 ]);
 
 /** Legacy or promised URLs that permanently move elsewhere. */
@@ -75,6 +78,7 @@ function buildSitemap(stats) {
     { loc: `${BASE_URL}/en/jogo`, priority: '0.8' },
     { loc: `${BASE_URL}/en/nachleben`, priority: '0.7' },
     { loc: `${BASE_URL}/en/marmore-a-margem`, priority: '0.8' },
+    ...ITALIAN_PAGES.map(path => ({ loc: BASE_URL + path, priority: '0.8' })),
     { loc: `${BASE_URL}/it/`, priority: '0.7' },
   ];
   const body = urls
@@ -110,6 +114,27 @@ async function servePage(env, assetPath, status = 200) {
   return new Response(res.body, { status, headers });
 }
 
+// Reuse the original Latin drawings. The Italian line occupies the caption
+// area of the bilingual editions, including in standalone SVG downloads.
+const plateCaptions = new Map([
+  ['01-ex-imagine-mens', 'Dall’immagine, la mente.'],
+  ['02-imago-superest', 'L’immagine sopravvive e parla.'],
+  ['03-forma-manens', 'La forma permane, la memoria vive.'],
+  ['04-pathos-in-figura', 'L’intensità emotiva che sopravvive nella forma.'],
+  ['05-in-umbra-imago', 'Nell’ombra l’immagine, nell’immagine la verità.'],
+]);
+
+async function italianPlate(env, slug, tone) {
+  const url = new URL('/assets/plates/' + slug + '-latin-' + tone + '.svg', BASE_URL);
+  const asset = await env.ASSETS.fetch(new Request(url));
+  if (!asset.ok) return asset;
+  const color = tone === 'dark' ? '#e9dfc9' : '#1c1915';
+  const caption = '<text x="400" y="860" text-anchor="middle" font-family="Georgia, serif" font-size="22" font-style="italic" fill="' + color + '">' + plateCaptions.get(slug) + '</text>';
+  return new Response((await asset.text()).replace('</svg>', caption + '</svg>'), {
+    headers: { 'Content-Type': 'image/svg+xml; charset=utf-8', 'Cache-Control': HTML_CACHE },
+  });
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -124,12 +149,15 @@ export default {
       return new Response(buildSitemap(stats), { headers: XML_HEADERS });
     }
 
-    // Defense-in-depth: rewrite trapped relative asset and data calls from /en/
-    if (url.pathname.startsWith('/en/assets/') || url.pathname.startsWith('/en/data/')) {
-      const strippedPath = url.pathname.slice(3); // strips '/en'
+    // Defense-in-depth: rewrite trapped relative asset and data calls from /en/ and /it/
+    if (/^\/(?:en|it)\/(?:assets|data)\//.test(url.pathname)) {
+      const strippedPath = url.pathname.slice(3); // strip language prefix
       const assetRequest = new Request(new URL(strippedPath, url.origin), request);
       return env.ASSETS.fetch(assetRequest);
     }
+
+    const plate = /^\/assets\/plates\/([a-z0-9-]+)-italiano-(light|dark)\.svg$/.exec(url.pathname);
+    if (plate && plateCaptions.has(plate[1])) return italianPlate(env, plate[1], plate[2]);
 
     if (REDIRECTS.has(path)) {
       return Response.redirect(`${BASE_URL}${REDIRECTS.get(path)}`, 301);
@@ -143,6 +171,7 @@ export default {
       '/jogo',
       '/nachleben',
       '/marmore-a-margem',
+      ...ITALIAN_PAGES,
       '/en',
       '/en/acervo',
       '/en/sobre',
@@ -169,6 +198,8 @@ export default {
       else asset = `${path}.html`;
       return servePage(env, asset);
     }
+
+    if (path.startsWith('/it/')) return servePage(env, '/it/404.html', 404);
 
     // Anything else: only assets (css/js/images/data) fall through.
     const isAsset = /\.[a-z0-9]+$/i.test(url.pathname);

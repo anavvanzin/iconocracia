@@ -4,9 +4,10 @@
    3. Caderno de Vínculos Justificados (sobre.html, a partir de research-links.json) */
 (() => {
   'use strict';
+  const localLabel = globalThis.IconocraciaIT?.label ?? (value => value);
 
   const isEn = () => document.documentElement?.getAttribute('data-lang') === 'en' || document.documentElement?.lang?.startsWith('en');
-  const tr = (pt, en) => (isEn() ? en : pt);
+  const tr = globalThis.IconocraciaIT?.translate ?? ((pt, en) => (isEn() ? en : pt));
   const basePrefix = () => (location.pathname.startsWith('/en') ? '/en' : '');
   const dataPrefix = () => (location.pathname.startsWith('/en') ? '/data/' : 'data/');
   const assetPrefix = () => (location.pathname.startsWith('/en') ? '/assets/' : 'assets/');
@@ -22,7 +23,7 @@
   const normalize = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const shortTitle = (item) => String(item.titulo || '').replace(/\s*\([^)]*\)\s*$/, '');
   const archiveUrl = (params) => {
-    const base = basePrefix() ? '/en/acervo' : 'acervo.html';
+    const base = globalThis.IconocraciaIT ? '/it/acervo' : basePrefix() ? '/en/acervo' : 'acervo.html';
     return params ? `${base}?${params}` : base;
   };
 
@@ -87,7 +88,7 @@
     },
     {
       id: 'sobrevidas',
-      span: 'Pós-1922',
+      span: localLabel('Pós-1922'),
       labelPt: 'Sobrevidas forenses (1923–1961+)',
       labelEn: 'Forensic afterlives (1923–1961+)',
       lawTitlePt: 'Sufrágio (1932), Estado Novo & Justiça no STF (1961)',
@@ -149,7 +150,7 @@
       const marbleTrack = node('div', 'lm-track lm-track--marble');
       const mHead = node('div', 'lm-marble-head');
       mHead.append(
-        node('p', 'lm-track-kicker', tr(`CORPO ALEGÓRICO · IN MARMORE REGNAT (${matches.length} registros no acervo)`, `ALLEGORICAL BODY · IN MARMORE REGNAT (${matches.length} archive records)`)),
+        node('p', 'lm-track-kicker', tr(`CORPO ALEGÓRICO · IN MARMORE REGNAT (${matches.length} registros no acervo)`, `ALLEGORICAL BODY · IN MARMORE REGNAT (${matches.length} archive records)`, `CORPO ALLEGORICO · IN MARMORE REGNAT (${matches.length} schede in archivio)`)),
       );
 
       const compareSample = matches.filter((m) => m.tem_imagem).slice(0, 3).map((m) => m.id);
@@ -177,7 +178,7 @@
         cap.append(
           node('span', 'lm-card-meta', `${item.id} · ${item.data || 's.d.'}`),
           node('strong', '', shortTitle(item)),
-          node('span', 'pill regime', item.regime || '—'),
+          node('span', 'pill regime', localLabel(item.regime) || '—'),
         );
         fig.append(cap);
         card.append(fig);
@@ -317,7 +318,7 @@
           }
           const cap = node('figcaption');
           cap.append(
-            node('span', 'lm-card-meta', `${item.id} · ${item.pais}, ${item.data || 's.d.'}`),
+            node('span', 'lm-card-meta', `${item.id} · ${localLabel(item.pais)}, ${item.data || 's.d.'}`),
             node('strong', '', shortTitle(item)),
           );
           fig.append(cap);
@@ -447,7 +448,7 @@
 
           if (link.corpus_item_id) {
             const foot = node('div', 'rl-foot');
-            const a = node('a', 'btn btn-ghost', tr(`Inspecionar obra relacionada (${link.corpus_item_id}) ↗`, `Inspect related work (${link.corpus_item_id}) ↗`));
+            const a = node('a', 'btn btn-ghost', tr(`Inspecionar obra relacionada (${link.corpus_item_id}) ↗`, `Inspect related work (${link.corpus_item_id}) ↗`, `Esamina l’opera collegata (${link.corpus_item_id}) ↗`));
             a.href = archiveUrl('item=' + encodeURIComponent(link.corpus_item_id));
             foot.append(a);
             card.append(foot);

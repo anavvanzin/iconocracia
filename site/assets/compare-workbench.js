@@ -1,6 +1,7 @@
 /* ICONOCRACIA — Mesa de Montagem (Warburgian side-by-side comparative workbench). */
 (() => {
   'use strict';
+  const localLabel = globalThis.IconocraciaIT?.label ?? (value => value);
 
   const MAX_ITEMS = 3;
 
@@ -42,7 +43,7 @@
 
   function createWorkbench(options = {}) {
     const isEn = () => typeof document !== 'undefined' && document.documentElement?.getAttribute('data-lang') === 'en';
-    const tr = (pt, en) => (isEn() ? en : pt);
+    const tr = globalThis.IconocraciaIT?.translate ?? ((pt, en) => (isEn() ? en : pt));
     const norm = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     const node = (tag, className, text) => {
       const el = document.createElement(tag);
@@ -73,6 +74,7 @@
       if (pinnedIds.length) url.searchParams.set('comparar', pinnedIds.join(','));
       else url.searchParams.delete('comparar');
       history.replaceState(null, '', url);
+      document.dispatchEvent(new Event('iconocracia:url'));
     }
 
     function setItems(items, initialParam) {
@@ -206,8 +208,8 @@
 
         const meta = node('dl', 'ex-compare-dl');
         const rows = [
-          [tr('País e data', 'Country & date'), [item.pais, item.data].filter(Boolean).join(', ')],
-          [tr('Suporte', 'Medium'), item.suporte || '—'],
+          [tr('País e data', 'Country & date'), [localLabel(item.pais), item.data].filter(Boolean).join(', ')],
+          [tr('Suporte', 'Medium'), localLabel(item.suporte) || '—'],
           [tr('Filtro da tese', 'Thesis filter'), inThesisStrand(item) ? tr('Mármore à Margem (1822–1922)', 'Mármore à Margem (1822–1922)') : tr('Fora do filtro · Mnemosyne Viva', 'Outside the filter · Mnemosyne Viva')],
           [tr('Classificação catalogada', 'Catalogued classification'), classificationLabel(item.regime)],
         ];
@@ -252,7 +254,7 @@
           meta.append(node('dt', '', tr('Leituras situadas (Camada II)', 'Situated readings (Layer II)')));
           const dd = node('dd', 'ex-compare-claims');
           claims.slice(0, 2).forEach((c) => {
-            const p = node('p', 'ex-compare-claim', c.claim_text);
+            const p = node('p', 'ex-compare-claim', localLabel(c.claim_text));
             dd.append(p);
           });
           meta.append(dd);
@@ -316,7 +318,7 @@
         pill.append(node('span', 'ex-compare-pill-id', item.id));
         const rm = node('button', 'ex-compare-pill-rm', '×');
         rm.type = 'button';
-        rm.setAttribute('aria-label', tr(`Remover ${item.id} da montagem`, `Remove ${item.id} from montage`));
+        rm.setAttribute('aria-label', tr(`Remover ${item.id} da montagem`, `Remove ${item.id} from montage`, `Rimuovi ${item.id} dal montaggio`));
         rm.addEventListener('click', () => toggle(item.id));
         pill.append(rm);
         thumbs.append(pill);

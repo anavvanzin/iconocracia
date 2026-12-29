@@ -1,98 +1,656 @@
-<!doctype html>
-<html lang="it">
+<!DOCTYPE html>
+<html lang="it" data-lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mnemosyne Viva · Atlante del progetto ICONOCRACIA</title>
-<meta name="description" content="Mnemosyne Viva è l’atlante transnazionale del progetto di ricerca ICONOCRACIA. La tesi Mármore à Margem studia le allegorie femminili in Brasile (1822–1922).">
-<meta name="author" content="Ana Vitória Vanzin Mendes">
-<meta name="theme-color" content="#ece4f4">
+<meta name="description" content="Mnemosyne Viva è l’atlante transnazionale del progetto di ricerca ICONOCRACIA. La tesi Mármore à Margem studia le allegorie femminili in Brasile dal 1822 al 1922.">
+<meta name="author" content="Ana Vanzin (PPGD/UFSC)">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mnemosyne Viva · Atlante del progetto ICONOCRACIA">
-<meta property="og:description" content="Mnemosyne Viva è l’atlante transnazionale del progetto di ricerca ICONOCRACIA. La tesi Mármore à Margem studia le allegorie femminili in Brasile (1822–1922).">
+<meta property="og:description" content="Mnemosyne Viva è l’atlante transnazionale del progetto di ricerca ICONOCRACIA. La tesi Mármore à Margem studia le allegorie femminili in Brasile dal 1822 al 1922.">
 <meta property="og:locale" content="it_IT">
-<meta property="og:url" content="https://iconocracia.com/it/">
+<meta property="og:image" content="/assets/acervo/FR-008.webp">
+<meta name="theme-color" content="#b99aee">
 <link rel="canonical" href="https://iconocracia.com/it/">
+<link rel="alternate" hreflang="it" href="https://iconocracia.com/it/">
+<link rel="alternate" hreflang="pt-BR" href="https://iconocracia.com/">
+<link rel="alternate" hreflang="en" href="https://iconocracia.com/en">
+<script>
+// Night mode initialization to prevent FOUC.
+(function () {
+  var m = null;
+  try { m = localStorage.getItem('iconocracia-modo'); } catch (e) { /* sem armazenamento */ }
+  if (m === 'noite' || (m !== 'dia' && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-theme', 'noite');
+})();
+</script>
 <link rel="icon" href="/assets/edelweiss-icon.png" type="image/png">
+<link rel="preload" href="/assets/design-system/fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/design-system/fonts/q5uDsoa5M_tv7IihmnkabARboYF6CsKj.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/design-system/fonts/fonts.css">
-<style>
-:root{color-scheme:light;--lavender:#ece4f4;--paper:#f8f6f2;--ink:#2d2235;--muted:#554660;--line:#c7b8d2;--accent:#4b3367;--accent-text:#fffdf9;--card:#fffdf9;--serif:"Instrument Serif",Georgia,serif;--body:"Crimson Pro",Georgia,serif;--mono:"JetBrains Mono",monospace}
-*,*::before,*::after{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1.31rem/1.48 var(--body)}h1,h2,h3,p,dl,dd{margin:0}a{color:inherit;text-underline-offset:.22em}a:hover{text-decoration-thickness:.13em}a:focus-visible{outline:3px solid var(--accent);outline-offset:5px}.wrap{width:min(68rem,calc(100% - 3rem));margin-inline:auto}.skip{position:absolute;z-index:1;top:.5rem;left:1rem;transform:translateY(-200%);padding:.5rem;background:var(--accent);color:var(--accent-text)}.skip:focus{transform:none}.mast,.hero{background:var(--lavender)}.mast .wrap,.foot .wrap{min-height:4.4rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.mast .wrap{border-bottom:1px solid var(--line)}.brand,.nav,.eyebrow,.case-tag,dt,.foot{font:600 .71rem/1.5 var(--mono);letter-spacing:.09em;text-transform:uppercase}.brand{display:inline-flex;align-items:center;gap:.55rem;text-decoration:none}.brand img{display:block;width:26px;height:26px}.nav{display:flex;gap:.85rem;align-items:center}.nav a{display:inline-flex;min-width:2.75rem;min-height:2.75rem;align-items:center;justify-content:center}.hero{padding:clamp(2.5rem,7vw,6rem) 0 clamp(2.6rem,6vw,5.4rem);border-bottom:1px solid var(--line)}.hero h1{font:400 clamp(3.2rem,8vw,7.3rem)/.97 var(--serif);letter-spacing:-.027em;max-width:13ch;margin:.45rem 0 1.05rem}.hero .question{font-size:clamp(1.34rem,2.45vw,1.8rem);line-height:1.25;max-width:40ch}.hero .byline{margin:1.15rem 0 0;font-size:1.075rem}.action{display:inline-flex;align-items:center;padding:.6rem .86rem;border:1px solid var(--accent);background:var(--accent);color:var(--accent-text);margin-top:1.35rem;font:600 .77rem/1.35 var(--mono);text-decoration:none}.action:hover{text-decoration:underline}.content{padding-block:clamp(2.15rem,5vw,4.2rem)}h2{font:400 clamp(2.35rem,5vw,4rem)/1 var(--serif);margin:.3rem 0 .85rem}h3{font:400 clamp(1.95rem,4vw,2.9rem)/1.06 var(--serif);margin:.2rem 0 1rem}.intro{max-width:65ch}.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,3vw,2rem);margin:1.35rem 0 0}.case{border:1px solid var(--line);background:var(--card);padding:clamp(1.1rem,3vw,2.1rem)}.case-tag,.eyebrow,dt{color:var(--muted)}.hero .eyebrow{color:var(--ink)}dt{margin-top:1rem}dd{margin-top:.22rem}.source{margin-top:1.2rem;font-size:1.03rem}.method{margin-top:clamp(2.5rem,6vw,4.8rem);border-top:1px solid var(--line);padding-top:1.65rem;max-width:70ch}.intro p+p,.method p+p{margin-top:.7rem}.foot{border-top:1px solid var(--line);letter-spacing:.03em;text-transform:none}.foot .wrap{padding-block:1rem}.foot a{display:inline-flex;min-height:2.75rem;align-items:center}.cases-section{margin-top:2.4rem}
-.hero-layout{display:grid;grid-template-columns:minmax(0,1fr) clamp(12rem,26vw,17.5rem);gap:clamp(1.5rem,6vw,5.5rem);align-items:center}.hero figure{margin:0;max-width:17.5rem}.hero figure img{display:block;width:100%;height:auto;border:1px solid var(--line)}.hero figcaption{margin-top:.55rem;color:var(--ink);font-size:.94rem;line-height:1.27}.hero figcaption small{display:inline-block;font-size:1rem;line-height:1.4}
-@media(max-width:42rem){.wrap{width:calc(100% - 2rem)}.cases,.hero-layout{grid-template-columns:1fr}.hero figure{max-width:14rem}.mast .wrap{gap:.35rem;min-height:3.8rem}.nav{gap:.65rem}.hero h1{font-size:clamp(3rem,12vw,5rem)}}
-@media print{.mast,.hero,.case{background:#fff}.action,.nav,.skip{display:none}.case{break-inside:avoid}.hero,.content{padding-block:1rem}.hero-layout{grid-template-columns:minmax(0,1fr) 10rem}}
-</style>
+<link rel="stylesheet" href="/assets/style.css?v=20261229-it">
+<script src="/assets/archive-terms.js?v=20261229-it" defer></script>
+<script src="/assets/italiano.js?v=20261229-it" defer></script>
+<style>.dossier-num::before { content:"DOSSIER "; }</style>
 </head>
-<body>
-<a class="skip" href="#contenuto">Vai al contenuto</a>
-<header class="mast">
-  <div class="wrap">
-    <a href="/" class="brand" hreflang="pt-BR"><img src="/assets/edelweiss-icon.png" alt="" width="26" height="26"> Mnemosyne Viva</a>
-    <nav class="nav" aria-label="Lingue"><a href="/" hreflang="pt-BR" lang="pt-BR" aria-label="Português">PT</a><a href="/en" hreflang="en" lang="en" aria-label="English">EN</a><span aria-current="page" aria-label="Italiano">IT</span></nav>
+<body class="ex-page ex-home">
+<a class="skip-link" href="#main">Vai al contenuto</a>
+
+<header class="ex-header"><a class="ex-brand" href="/it/"><span class="brand-flower brand-ornament" aria-hidden="true"></span><span class="ex-brand-text"><span class="ex-brand-title">MNEMOSYNE VIVA</span><span class="ex-brand-sub">ATLANTE DEL PROGETTO ICONOCRACIA</span></span></a><nav aria-label="Navigazione principale"><a href="/it/" aria-current="page">Home</a><a href="/it/acervo">Archivio</a><a href="/it/marmore-a-margem">Mármore à Margem</a><a href="/it/constelacoes" data-constellations-link hidden>Costellazioni</a><a href="/it/sobre">Ricerca e metodo</a><a href="/it/nachleben">Nachleben</a><a href="/it/jogo">Fonderia</a></nav><button class="ex-night" id="night-toggle" type="button" aria-pressed="false" aria-label="Attiva la modalità notturna"><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg><span class="sr-only" data-theme-label>NOTTE</span></button><a class="ex-lang" href="/" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a><a class="ex-lang" href="/en" hreflang="en" lang="en" aria-label="Read in English">EN</a><button class="ex-search-shortcut" aria-label="Cerca nell’archivio" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button></header>
+
+<main id="main">
+<section class="home-opening" aria-labelledby="home-title">
+ <div class="home-intro">
+  <p class="eyebrow">MNEMOSYNE VIVA · Atlante di iconografia giuridica</p>
+  <h1 id="home-title">Lo Stato<br>in un corpo<br><em>femminile</em>.</h1>
+  <p class="home-deck">Perché la Giustizia e la Repubblica assumono sembianze femminili? Mnemosyne Viva, l’atlante del progetto di ricerca ICONOCRACIA, raccoglie immagini e fonti per indagare questa domanda.</p>
+  <figure class="inscriptio-banner phylactery-wrap phylactery-wrap--hero">
+    <svg class="phylactery" viewBox="0 0 960 210" role="img" aria-labelledby="t-ph-home-hero">
+      <title id="t-ph-home-hero">Cicerone, De oratore · Imago animi vultus · La memoria sfida l’oblio</title>
+      <defs>
+        <path id="ph-home-hero" d="M 210 98 C 345 52, 615 52, 750 98" fill="none"/>
+      </defs>
+
+      <!-- 0. Ramos de acanto e louro heráldicos -->
+      <g class="acanthus-flourish" stroke="var(--phylactery-stroke)" fill="var(--phylactery-fill)" opacity="0.85">
+        <path d="M 185 58 C 150 42, 115 32, 75 30" fill="none" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M 160 48 C 148 38, 132 36, 120 42 C 132 46, 144 52, 154 56 Z" stroke-width="1.0"/>
+        <line x1="154" y1="52" x2="128" y2="40" stroke-width="0.6"/>
+        <path d="M 130 38 C 114 26, 96 26, 84 34 C 98 36, 112 42, 122 46 Z" stroke-width="1.0"/>
+        <line x1="122" y1="42" x2="94" y2="30" stroke-width="0.6"/>
+        <circle cx="140" cy="36" r="2.2" fill="var(--ex-action)"/>
+        <circle cx="108" cy="28" r="2.2" fill="var(--ex-action)"/>
+        <circle cx="76" cy="24" r="2.2" fill="var(--ex-action)"/>
+
+        <path d="M 775 58 C 810 42, 845 32, 885 30" fill="none" stroke-width="1.3" stroke-linecap="round"/>
+        <path d="M 800 48 C 812 38, 828 36, 840 42 C 828 46, 816 52, 806 56 Z" stroke-width="1.0"/>
+        <line x1="806" y1="52" x2="832" y2="40" stroke-width="0.6"/>
+        <path d="M 830 38 C 846 26, 864 26, 876 34 C 862 36, 848 42, 838 46 Z" stroke-width="1.0"/>
+        <line x1="838" y1="42" x2="866" y2="30" stroke-width="0.6"/>
+        <circle cx="820" cy="36" r="2.2" fill="var(--ex-action)"/>
+        <circle cx="852" cy="28" r="2.2" fill="var(--ex-action)"/>
+        <circle cx="884" cy="24" r="2.2" fill="var(--ex-action)"/>
+      </g>
+
+      <!-- 1. Sombra projetada em talha-doce -->
+      <g opacity="0.14" transform="translate(0, 5)">
+        <path d="M 195 56 C 345 18, 615 18, 765 56 L 765 118 C 615 80, 345 80, 195 118 Z" fill="#000"/>
+        <path d="M 195 56 C 145 72, 115 90, 102 114 C 92 134, 108 148, 142 144 C 172 138, 188 126, 195 118 Z" fill="#000"/>
+        <path d="M 765 56 C 815 72, 845 90, 858 114 C 868 134, 852 148, 818 144 C 788 138, 772 126, 765 118 Z" fill="#000"/>
+      </g>
+
+      <!-- 2. Dobras traseiras 3D com buril manual -->
+      <g class="ribbon-back">
+        <path class="ribbon-fold" d="M 195 56 C 145 72, 115 90, 102 114 C 92 134, 108 148, 142 144 C 172 138, 188 126, 195 118 Z"/>
+        <g stroke="var(--phylactery-stroke)" fill="none" opacity="0.55">
+          <path d="M 190 62 C 150 78, 126 95, 114 116" stroke-width="0.8"/>
+          <path d="M 186 68 C 152 82, 130 99, 120 120" stroke-width="0.85"/>
+          <path d="M 182 74 C 154 87, 134 103, 126 123" stroke-width="0.9"/>
+          <path d="M 178 80 C 156 92, 138 107, 132 127" stroke-width="0.95"/>
+          <path d="M 174 86 C 156 98, 142 111, 137 131" stroke-width="1.0"/>
+          <path d="M 170 92 C 156 103, 146 116, 143 135" stroke-width="1.0"/>
+          <path d="M 166 98 C 156 109, 150 120, 149 138" stroke-width="0.9"/>
+          <path d="M 162 104 C 156 114, 153 124, 155 140" stroke-width="0.8"/>
+          <path d="M 188 78 L 176 96" stroke-width="0.7"/>
+          <path d="M 182 84 L 170 102" stroke-width="0.7"/>
+          <path d="M 176 90 L 164 108" stroke-width="0.7"/>
+          <path d="M 170 96 L 158 114" stroke-width="0.7"/>
+        </g>
+
+        <path class="ribbon-fold" d="M 765 56 C 815 72, 845 90, 858 114 C 868 134, 852 148, 818 144 C 788 138, 772 126, 765 118 Z"/>
+        <g stroke="var(--phylactery-stroke)" fill="none" opacity="0.55">
+          <path d="M 770 62 C 810 78, 834 95, 846 116" stroke-width="0.8"/>
+          <path d="M 774 68 C 808 82, 830 99, 840 120" stroke-width="0.85"/>
+          <path d="M 778 74 C 806 87, 826 103, 834 123" stroke-width="0.9"/>
+          <path d="M 782 80 C 804 92, 822 107, 828 127" stroke-width="0.95"/>
+          <path d="M 786 86 C 804 98, 818 111, 823 131" stroke-width="1.0"/>
+          <path d="M 790 92 C 804 103, 814 116, 817 135" stroke-width="1.0"/>
+          <path d="M 794 98 C 804 109, 810 120, 811 138" stroke-width="0.9"/>
+          <path d="M 798 104 C 804 114, 807 124, 805 140" stroke-width="0.8"/>
+          <path d="M 772 78 L 784 96" stroke-width="0.7"/>
+          <path d="M 778 84 L 790 102" stroke-width="0.7"/>
+          <path d="M 784 90 L 796 108" stroke-width="0.7"/>
+          <path d="M 790 96 L 802 114" stroke-width="0.7"/>
+        </g>
+      </g>
+
+      <!-- 3. Volutas e cauda de andorinha Rollwerk -->
+      <g class="volutes">
+        <path class="ribbon-body" d="M 102 114 C 74 106, 44 100, 18 108 C 36 120, 44 130, 36 148 C 66 140, 98 146, 142 144 C 122 136, 108 128, 102 114 Z"/>
+        <path d="M 18 108 C 10 104, 8 94, 15 88 C 22 82, 32 84, 34 92 C 36 98, 30 104, 25 102 C 20 100, 21 95, 24 94" fill="none" stroke="var(--phylactery-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M 36 148 C 28 152, 18 148, 16 140 C 14 132, 22 126, 30 128 C 36 130, 38 138, 32 142" fill="none" stroke="var(--phylactery-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse cx="64" cy="126" rx="6" ry="1.8" transform="rotate(-15 64 126)" fill="var(--ex-bg)" stroke="var(--phylactery-stroke)" stroke-width="1.0"/>
+
+        <path class="ribbon-body" d="M 858 114 C 886 106, 916 100, 942 108 C 924 120, 916 130, 924 148 C 894 140, 862 146, 818 144 C 838 136, 852 128, 858 114 Z"/>
+        <path d="M 942 108 C 950 104, 952 94, 945 88 C 938 82, 928 84, 926 92 C 924 98, 930 104, 935 102 C 940 100, 939 95, 936 94" fill="none" stroke="var(--phylactery-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+        <path d="M 924 148 C 932 152, 942 148, 944 140 C 946 132, 938 126, 930 128 C 924 130, 922 138, 928 142" fill="none" stroke="var(--phylactery-stroke)" stroke-width="1.2" stroke-linecap="round"/>
+        <ellipse cx="896" cy="126" rx="6" ry="1.8" transform="rotate(15 896 126)" fill="var(--ex-bg)" stroke="var(--phylactery-stroke)" stroke-width="1.0"/>
+      </g>
+
+      <!-- 4. Corpo frontal da fita -->
+      <g class="ribbon-front">
+        <path class="ribbon-body" d="M 195 56 C 345 18, 615 18, 765 56 L 765 118 C 615 80, 345 80, 195 118 Z"/>
+        <path d="M 200 60 C 347 23, 613 23, 760 60 L 760 114 C 613 77, 347 77, 200 114 Z" fill="none" stroke="var(--phylactery-stroke)" stroke-width="0.65" opacity="0.7"/>
+
+        <!-- Sombra de retorno nos cantos da frente -->
+        <g stroke="var(--phylactery-stroke)" fill="none" opacity="0.4">
+          <line x1="198" y1="58" x2="198" y2="116" stroke-width="1.2"/>
+          <line x1="202" y1="62" x2="202" y2="112" stroke-width="0.9"/>
+          <line x1="206" y1="65" x2="206" y2="109" stroke-width="0.8"/>
+          <line x1="210" y1="67" x2="210" y2="106" stroke-width="0.7"/>
+          <line x1="762" y1="58" x2="762" y2="116" stroke-width="1.2"/>
+          <line x1="758" y1="62" x2="758" y2="112" stroke-width="0.9"/>
+          <line x1="754" y1="65" x2="754" y2="109" stroke-width="0.8"/>
+          <line x1="750" y1="67" x2="750" y2="106" stroke-width="0.7"/>
+        </g>
+
+        <!-- Cruzes de agrimensura Warburg -->
+        <g stroke="var(--phylactery-stroke)" stroke-width="0.8" opacity="0.45">
+          <line x1="172" y1="46" x2="182" y2="46"/>
+          <line x1="177" y1="41" x2="177" y2="51"/>
+          <line x1="778" y1="46" x2="788" y2="46"/>
+          <line x1="783" y1="41" x2="783" y2="51"/>
+        </g>
+
+        <!-- Cantoneiras internas -->
+        <g stroke="var(--phylactery-stroke)" stroke-width="0.75" fill="none" opacity="0.6">
+          <path d="M 205 66 L 213 63 L 210 71"/>
+          <path d="M 205 108 L 213 111 L 210 103"/>
+          <path d="M 755 66 L 747 63 L 750 71"/>
+          <path d="M 755 108 L 747 111 L 750 103"/>
+        </g>
+
+        <!-- Fleuron palmette no topo -->
+        <g class="crest-fleuron" transform="translate(480, 20)">
+          <path d="M 0 0 C -3 -8, -6 -14, 0 -22 C 6 -14, 3 -8, 0 0 Z" fill="var(--phylactery-fill)" stroke="var(--phylactery-stroke)" stroke-width="1.2" stroke-linejoin="round"/>
+          <line x1="0" y1="-2" x2="0" y2="-18" stroke="var(--phylactery-stroke)" stroke-width="0.7"/>
+          <path d="M -2 -2 C -8 -6, -16 -8, -18 -14 C -12 -14, -6 -10, -2 -2 Z" fill="var(--phylactery-fill)" stroke="var(--phylactery-stroke)" stroke-width="1.1"/>
+          <path d="M 2 -2 C 8 -6, 16 -8, 18 -14 C 12 -14, 6 -10, 2 -2 Z" fill="var(--phylactery-fill)" stroke="var(--phylactery-stroke)" stroke-width="1.1"/>
+          <circle cx="0" cy="1" r="2.5" fill="var(--ex-action)" stroke="var(--phylactery-stroke)" stroke-width="1.0"/>
+        </g>
+
+        <!-- Borla e anel na base -->
+        <g class="hanging-seal" transform="translate(480, 78)">
+          <circle cx="0" cy="0" r="3.5" fill="var(--ex-action)" stroke="var(--phylactery-stroke)" stroke-width="1.1"/>
+          <line x1="0" y1="3.5" x2="0" y2="12" stroke="var(--phylactery-stroke)" stroke-width="1.0" stroke-dasharray="1 1"/>
+          <path d="M 0 12 C -3 14, -4 18, -4 23 L 4 23 C 4 18, 3 14, 0 12 Z" fill="var(--phylactery-fill)" stroke="var(--phylactery-stroke)" stroke-width="1.0"/>
+          <line x1="-3" y1="23" x2="-3.5" y2="28" stroke="var(--phylactery-stroke)" stroke-width="0.8"/>
+          <line x1="-1" y1="23" x2="-1" y2="29" stroke="var(--phylactery-stroke)" stroke-width="0.8"/>
+          <line x1="1" y1="23" x2="1" y2="29" stroke="var(--phylactery-stroke)" stroke-width="0.8"/>
+          <line x1="3" y1="23" x2="3.5" y2="28" stroke="var(--phylactery-stroke)" stroke-width="0.8"/>
+        </g>
+
+        <!-- Rosetas nos 4 cantos -->
+        <circle cx="200" cy="60" r="2" fill="var(--ex-action)" stroke="var(--phylactery-stroke)" stroke-width="0.8"/>
+        <circle cx="200" cy="114" r="2" fill="var(--ex-action)" stroke="var(--phylactery-stroke)" stroke-width="0.8"/>
+        <circle cx="760" cy="60" r="2" fill="var(--ex-action)" stroke="var(--phylactery-stroke)" stroke-width="0.8"/>
+        <circle cx="760" cy="114" r="2" fill="var(--ex-action)" stroke="var(--phylactery-stroke)" stroke-width="0.8"/>
+
+        <!-- 5. Tipografia em textPath -->
+        <text class="ribbon-text" font-size="32">
+          <textPath href="#ph-home-hero" startOffset="50%" text-anchor="middle" lang="la">
+            Imago animi vultus <tspan class="sub-lex">· LA MEMORIA SFIDA L’OBLIO</tspan>
+          </textPath>
+        </text>
+      </g>
+    </svg>
+    <figcaption class="phylactery-caption">Cicerone, De oratore III.221 · Il volto è lo specchio dell’anima</figcaption>
+  </figure>
+  <div class="home-actions"><a class="btn btn-primary" href="/it/acervo?visao=constelacao">Esplora la costellazione <span aria-hidden="true">↗</span></a><a class="btn btn-dark" href="/it/jogo">Gioca alla Fonderia <span aria-hidden="true">▶</span></a><a href="#recorte-tese">Mármore à Margem (1822–1922) <span aria-hidden="true">↓</span></a></div>
+  <p class="home-byline" id="casi"><a href="/it/presentazione">Tra rappresentazione e autenticazione · Due casi di studio ↗</a></p>
+  <p class="home-byline">MNEMOSYNE VIVA · ICONOCRACIA · <a href="https://anavanzin.com" target="_blank" rel="noopener">Ana Vanzin ↗</a> · PPGD/UFSC</p>
+ </div>
+ <div class="home-constellation" aria-label="Costellazione dell’archivio con 16 punti di accesso visivi">
+  <div class="const-field">
+   <a class="const-card" href="/it/acervo?item=US-007" aria-label="Apri la scheda di Columbia che porge la spada all’ammiraglio Dewey, 1899" style="--rot:-5deg;--ox:-12px;--oy:10px;--z:30px;"><img src="/assets/acervo/US-007.webp" alt="Incisione del 1899 in cui Columbia porge una spada all’ammiraglio Dewey." width="688" height="900" loading="eager" decoding="async"><span class="const-cap">01 / US-007 · 1899 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=DE-001" aria-label="Apri la scheda · Gerechtigkeitsbrunnen mit Plastik der Justitia, 1543" style="--rot:4deg;--ox:10px;--oy:-6px;--z:18px;"><img src="/assets/acervo/DE-001.webp" alt="Fontana della Giustizia con la statua di Hans Gieng, 1543." width="820" height="1200" loading="lazy" decoding="async"><span class="const-cap">02 / DE-001 · 1543 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=US-008" aria-label="Apri la scheda di Hedwig Reicher nei panni di Columbia al corteo suffragista, 1913" style="--rot:-3deg;--ox:-6px;--oy:14px;--z:42px;"><img src="/assets/acervo/US-008.webp" alt="Hedwig Reicher interpreta Columbia al corteo per il suffragio femminile del 1913." width="900" height="640" loading="eager" decoding="async"><span class="const-cap">03 / US-008 · 1913 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=FR-SEM-1898" aria-label="Apri la scheda del franco d’argento con la Seminatrice, 1898" style="--rot:7deg;--ox:12px;--oy:-8px;--z:10px;"><img src="/assets/acervo/FR-SEM-1898.webp" alt="Moneta d’argento da un franco con la Seminatrice di Oscar Roty, 1898." width="600" height="300" loading="lazy" decoding="async"><span class="const-cap">04 / FR-SEM-1898 · 1898 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=FR-005" aria-label="Apri la scheda · La République aimable, 1871" style="--rot:-7deg;--ox:8px;--oy:-12px;--z:60px;"><img src="/assets/acervo/FR-005.webp" alt="Félicien Rops, 1871. Una figura femminile satirica impersona la Repubblica francese." width="614" height="900" loading="eager" decoding="async"><span class="const-cap">05 / FR-005 · 1871 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=BE-003" aria-label="Apri la scheda · Cérès de Belgique, 1849-1866" style="--rot:3deg;--ox:-10px;--oy:6px;--z:32px;"><img src="/assets/acervo/BE-003.webp" alt="Cerere del Belgio, primo francobollo del regno, 1849–1866." width="457" height="525" loading="lazy" decoding="async"><span class="const-cap">06 / BE-003 · 1849–1866 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=UK-TRADE-1895" aria-label="Apri la scheda · British Trade Dollar, 1895-1935" style="--rot:-5deg;--ox:6px;--oy:-8px;--z:55px;"><img src="/assets/acervo/UK-TRADE-1895.webp" alt="Dollaro commerciale britannico con Britannia in piedi, tridente e scudo, 1895." width="600" height="300" loading="lazy" decoding="async"><span class="const-cap">07 / UK-TRADE-1895 · 1895–1935 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=DE-GERM-1900" aria-label="Apri la scheda · Germania (Reichspost, 1900-1922)" style="--rot:5deg;--ox:-8px;--oy:10px;--z:24px;"><img src="/assets/acervo/DE-GERM-1900.webp" alt="Francobollo ordinario della Reichspost con la figura della Germania, 1900–1922." width="570" height="670" loading="lazy" decoding="async"><span class="const-cap">08 / DE-GERM-1900 · 1900–1922 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=BR-005" aria-label="Apri la scheda dell’Allegoria della Repubblica, 1900 circa" style="--rot:-4deg;--ox:-6px;--oy:-10px;--z:72px;"><img src="/assets/acervo/BR-005.webp" alt="Allegoria della Repubblica di Décio Villares." width="503" height="616" loading="eager" decoding="async"><span class="const-cap">09 / BR-005 · c. 1900 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=US-BANNER-1861" aria-label="Apri la scheda · Hail! Glorious Banner of Our Land, 1861" style="--rot:6deg;--ox:12px;--oy:8px;--z:30px;"><img src="/assets/acervo/US-BANNER-1861.webp" alt="Columbia con bandiera e aquila durante la guerra civile americana, 1861." width="806" height="1024" loading="lazy" decoding="async"><span class="const-cap">10 / US-BANNER-1861 · 1861 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=UK-001" aria-label="Apri la scheda della Giustizia in trono, XVII secolo" style="--rot:-8deg;--ox:-12px;--oy:-6px;--z:12px;"><img src="/assets/acervo/UK-001.webp" alt="Giustizia in trono con spada e bilancia, XVII secolo." width="314" height="450" loading="lazy" decoding="async"><span class="const-cap">11 / UK-001 · XVII secolo ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=FR-008" aria-label="Apri la scheda · La République nous appelle..., 1915" style="--rot:5deg;--ox:8px;--oy:10px;--z:36px;"><img src="/assets/acervo/FR-008.webp" alt="Manifesto di Steinlen del 1915 in cui la Repubblica francese chiama i cittadini alle armi." width="900" height="734" loading="lazy" decoding="async"><span class="const-cap">12 / FR-008 · 1915 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=BR-002" aria-label="Apri la scheda del particolare del monumento alla Repubblica, 1940" style="--rot:-5deg;--ox:10px;--oy:-8px;--z:20px;"><img src="/assets/acervo/BR-002.webp" alt="Particolare del monumento alla Repubblica in Praça da República a Belém, 1940." width="582" height="800" loading="lazy" decoding="async"><span class="const-cap">13 / BR-002 · 1940 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=BE-001" aria-label="Apri la scheda · Allégorie de la Justice, 1885-1888" style="--rot:4deg;--ox:-8px;--oy:6px;--z:44px;"><img src="/assets/acervo/BE-001.webp" alt="Allegoria della Giustizia di Joseph Stallaert, municipio di Bruxelles, 1885–1888." width="1500" height="1500" loading="lazy" decoding="async"><span class="const-cap">14 / BE-001 · 1885–1888 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=US-017" aria-label="Apri la scheda · Columbia Calls (Enlist Now for U.S. Army, 1917)" style="--rot:-2deg;--ox:6px;--oy:-12px;--z:50px;"><img src="/assets/acervo/US-012.webp" alt="Manifesto del 1917 in cui Columbia invita ad arruolarsi nell’esercito statunitense." width="669" height="900" loading="lazy" decoding="async"><span class="const-cap">15 / US-017 · 1917 ↗</span></a>
+   <a class="const-card" href="/it/acervo?item=BR-009" aria-label="Apri la scheda · A Justiça, 1961" style="--rot:5deg;--ox:-10px;--oy:8px;--z:58px;"><img src="/assets/acervo/BR-009.webp" alt="La Giustizia scolpita da Alfredo Ceschiatti davanti al Supremo Tribunal Federal." width="393" height="400" loading="lazy" decoding="async"><span class="const-cap">16 / BR-009 · 1961 ↗</span></a>
   </div>
-</header>
-<main id="contenuto">
-  <section class="hero" aria-labelledby="titolo">
-    <div class="wrap hero-layout">
-      <div>
-      <p class="eyebrow">Mnemosyne Viva · Atlante del progetto ICONOCRACIA</p>
-      <h1 id="titolo">Tra rappresentazione e autenticazione</h1>
-      <p class="question">Nella mia tesi di dottorato, <em lang="pt-BR">Mármore à Margem</em>, studio come le allegorie femminili della Giustizia, della Repubblica e della Nazione rappresentavano l’autorità pubblica in Brasile tra il 1822 e il 1922. Quali fonti permettono di stabilire se gli oggetti su cui comparivano queste figure avessero anche una funzione giuridica?</p>
-      <p class="byline"><strong>Ana Vitória Vanzin Mendes</strong><br>Dottoranda in diritto, Universidade Federal de Santa Catarina (UFSC)</p>
-      <a class="action" href="#casi">Due esempi dalla ricerca ↓</a>
+ </div>
+</section>
+
+  <!-- 2 · DOSSIERS OF COEXISTENCE -->
+  <div class="ornamental-divider" aria-hidden="true"><span class="brand-scroll brand-ornament"></span></div>
+  <section class="block vitrine-block" id="percursos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Un repertorio oltre la cronologia</span>
+        <h2>Tre dossier sulla coesistenza</h2>
+        <figure class="inscriptio-banner phylactery-wrap phylactery-wrap--center">
+          <svg class="phylactery" viewBox="0 0 760 120" role="img" aria-labelledby="t-ph-home-dossiers">
+            <title id="t-ph-home-dossiers">Muta persona, loquens imago · Discordia concors</title>
+            <path class="ribbon-fold" d="M65 30 L15 44 L34 60 L14 80 L65 86 Z"/>
+            <path class="ribbon-fold" d="M695 30 L745 44 L726 60 L746 80 L695 86 Z"/>
+            <path class="ribbon-body" d="M58 26 Q380 4 702 26 L702 92 Q380 70 58 92 Z"/>
+            <path class="ribbon-crease" d="M58 26 L65 30 M58 92 L65 86 M702 26 L695 30 M702 92 L695 86"/>
+            <path id="ph-home-dossiers" d="M78 68 Q380 46 682 68" fill="none"/>
+            <text class="ribbon-text" font-size="32">
+              <textPath href="#ph-home-dossiers" startOffset="50%" text-anchor="middle" lang="la">
+                Muta persona, loquens imago <tspan class="sub-lex">· DISCORDIA CONCORS</tspan>
+              </textPath>
+            </text>
+          </svg>
+          <figcaption class="phylactery-caption">Persona muta, immagine parlante · Armonia discorde</figcaption>
+        </figure>
+        <p>Dal corpo vivo alla pietra non corre una linea retta. Quali corpi lo Stato rende disponibili, chiama in causa, rifiuta o fa coesistere a seconda della funzione, del pubblico e del supporto? Nei tre dossier lo stesso corpo allegorico assolve compiti politici incompatibili. La sequenza delle date smentisce l’idea di un’evoluzione lineare.</p>
       </div>
-      <figure>
-        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Pal%C3%A1cio_Cruz_e_Sousa_016.JPG/500px-Pal%C3%A1cio_Cruz_e_Sousa_016.JPG" width="500" height="667" alt="Busto scuro di Marianne su un piedistallo chiaro">
-        <figcaption><i lang="fr">Marianne – République</i>, Palácio Cruz e Sousa, Florianópolis.<br><small>Foto: <a href="https://commons.wikimedia.org/wiki/File:Pal%C3%A1cio_Cruz_e_Sousa_016.JPG">Eugenio Hansen, OFS / Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>.</small></figcaption>
-      </figure>
+
+      <article class="dossier">
+        <header class="dossier-head">
+          <span class="dossier-num" aria-hidden="true">I</span>
+          <h3>Columbia, Stati Uniti</h3>
+          <span class="dossier-span">1899 · 1913 · 1917</span>
+        </header>
+        <p class="dossier-read">Nel 1899 Columbia porge una spada a un ammiraglio. Quattordici anni dopo un’attrice la interpreta in un corteo suffragista per rivendicare la cittadinanza che la figura già rappresentava. Quattro anni più tardi Columbia invita ad arruolarsi. <strong>La spada precede la rivendicazione e poi ritorna.</strong></p>
+        <ol class="dossier-figs">
+          <li class="vfig">
+            <a href="/it/acervo?item=US-007">
+              <figure>
+                <img src="/assets/acervo/US-007.webp" width="688" height="900" loading="lazy" decoding="async"
+                     alt="Incisione del 1899 in cui Columbia porge una spada all’ammiraglio Dewey.">
+                <figcaption>
+                  <span class="vmeta">1899 · Library of Congress</span>
+                  <strong>Columbia porge la spada all’ammiraglio Dewey</strong>
+                  <span class="pill regime">Militare</span>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+          <li class="vfig">
+            <a href="/it/acervo?item=US-008">
+              <figure>
+                <img src="/assets/acervo/US-008.webp" width="900" height="640" loading="lazy" decoding="async"
+                     alt="Fotografia del 1913. L’attrice Hedwig Reicher impersona Columbia durante il corteo suffragista a Washington.">
+                <figcaption>
+                  <span class="vmeta">1913 · Library of Congress</span>
+                  <strong>Hedwig Reicher nei panni di Columbia al corteo suffragista</strong>
+                  <span class="pill regime">Normativo</span>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+          <li class="vfig">
+            <a href="/it/acervo?item=US-017">
+              <figure>
+                <img src="/assets/acervo/US-012.webp" width="669" height="900" loading="lazy" decoding="async"
+                     alt="Manifesto del 1917 in cui Columbia invita ad arruolarsi nell’esercito statunitense.">
+                <figcaption>
+                  <span class="vmeta">1917 · Halsted &amp; Aderente</span>
+                  <strong>Columbia chiama · Arruolatevi nell’esercito statunitense</strong>
+                  <span class="pill regime">Militare</span>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+        </ol>
+        <p class="dossier-actions"><a class="btn btn-ghost" href="/it/acervo?comparar=US-007,US-008,US-017">Apri il dossier sul tavolo di montaggio ↗</a></p>
+      </article>
+
+      <article class="dossier">
+        <header class="dossier-head">
+          <span class="dossier-num" aria-hidden="true">II</span>
+          <h3>La Repubblica, Francia</h3>
+          <span class="dossier-span">1871 · 1915</span>
+        </header>
+        <p class="dossier-read">Nell’anno della Comune, Rops disegna una Repubblica dal corpo satirico e desiderabile. Nel 1915 Steinlen trasforma lo stesso emblema in una chiamata alle armi. Tra le due immagini <strong>cambia la funzione che lo Stato assegna alla figura.</strong></p>
+        <ol class="dossier-figs">
+          <li class="vfig">
+            <a href="/it/acervo?item=FR-005">
+              <figure>
+                <img src="/assets/acervo/FR-005.webp" width="614" height="900" loading="lazy" decoding="async"
+                     alt="Félicien Rops, 1871. Una figura femminile satirica impersona la Repubblica francese.">
+                <figcaption>
+                  <span class="vmeta">1871 · Félicien Rops</span>
+                  <strong>La République aimable</strong>
+                  <span class="pill regime">Normativo</span>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+          <li class="vfig">
+            <a href="/it/acervo?item=FR-008">
+              <figure>
+                <img src="/assets/acervo/FR-008.webp" width="900" height="734" loading="lazy" decoding="async"
+                     alt="Manifesto di Steinlen del 1915 in cui la Repubblica francese chiama i cittadini alle armi.">
+                <figcaption>
+                  <span class="vmeta">1915 · T. A. Steinlen</span>
+                  <strong>La République nous appelle…</strong>
+                  <span class="pill regime">Militare</span>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+        </ol>
+        <p class="dossier-actions"><a class="btn btn-ghost" href="/it/acervo?comparar=FR-005,FR-008">Apri il dossier sul tavolo di montaggio ↗</a></p>
+      </article>
+
+      <article class="dossier">
+        <header class="dossier-head">
+          <span class="dossier-num" aria-hidden="true">III</span>
+          <h3>Brasile</h3>
+          <span class="dossier-span">c. 1900 · 1940 · 1961</span>
+        </header>
+        <p class="dossier-read">Villares dipinge la Repubblica positivista col berretto frigio. Nel 1940 la ritroviamo già colonna e monumento in Praça da República a Belém. Nel 1961 Ceschiatti fa sedere la Giustizia bendata davanti alla Corte suprema. Tre corpi per tre funzioni dello Stato, <strong>ciascuno accanto agli altri.</strong></p>
+        <ol class="dossier-figs">
+          <li class="vfig">
+            <a href="/it/acervo?item=BR-005">
+              <figure>
+                <img src="/assets/acervo/BR-005.webp" width="503" height="616" loading="lazy" decoding="async"
+                     alt="Décio Villares, 1900 circa. Allegoria della Repubblica brasiliana con berretto frigio.">
+                <figcaption>
+                  <span class="vmeta">c. 1900 · Décio Villares</span>
+                  <strong>Allegoria della Repubblica</strong>
+                  <span class="pill regime">Fondativo</span>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+          <li class="vfig">
+            <a href="/it/acervo?item=BR-003">
+              <figure>
+                <img src="/assets/acervo/BR-003.webp" width="596" height="800" loading="lazy" decoding="async"
+                     alt="Fotografia del 1940 del monumento alla Repubblica in Praça da República a Belém.">
+                <figcaption>
+                  <span class="vmeta">1940 · Museu da República</span>
+                  <strong>Monumento alla Repubblica, Belém</strong>
+                  <span class="pill regime">Normativo</span>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+          <li class="vfig">
+            <a href="/it/acervo?item=BR-009">
+              <figure>
+                <img src="/assets/acervo/BR-009.webp" width="393" height="400" loading="lazy" decoding="async"
+                     alt="La Giustizia di Alfredo Ceschiatti, seduta e bendata davanti alla Corte suprema a Brasília, 1961.">
+                <figcaption>
+                  <span class="vmeta">1961 · Alfredo Ceschiatti</span>
+                  <strong>Giustizia, Supremo Tribunal Federal</strong>
+                  <span class="pill regime">Militare</span>
+                </figcaption>
+              </figure>
+            </a>
+          </li>
+        </ol>
+        <p class="dossier-actions"><a class="btn btn-ghost" href="/it/acervo?comparar=BR-005,BR-003,BR-009">Apri il dossier sul tavolo di montaggio ↗</a></p>
+      </article>
+
+      <p class="vitrine-foot">
+        <a class="btn btn-primary" href="/it/acervo">Sfoglia l’intero archivio</a>
+      </p>
     </div>
   </section>
-  <div class="wrap content">
-    <section class="intro" aria-labelledby="campo">
-      <p class="eyebrow">Il progetto di ricerca</p>
-      <h2 id="campo">Dall’atlante alla tesi</h2>
-      <p><strong>ICONOCRACIA</strong> è il mio progetto di ricerca sul rapporto tra immagini e autorità giuridica. Chi sceglie le figure che rappresentano lo Stato? Su quali oggetti circolano e come contribuiscono a legittimare il potere?</p>
-      <p><strong>Mnemosyne Viva</strong> è l’atlante transnazionale di iconografia giuridica del progetto. Riunisce immagini di epoche e paesi diversi e continua ad ampliarsi oltre i confini geografici e cronologici della tesi.</p>
-      <p><em lang="pt-BR">Mármore à Margem: Alegorias femininas no Brasil (1822–1922)</em> è la tesi di dottorato in diritto che sto preparando all’Universidade Federal de Santa Catarina (PPGD/UFSC). Vi esamino monete, monumenti e altri oggetti pubblici brasiliani.</p>
-      <p>Il confronto con le altre immagini dell’atlante mi permette di formulare ipotesi sulla circolazione dei modelli. La somiglianza fra due immagini non basta a dimostrare che un modello sia passato da un luogo all’altro.</p>
-    </section>
-    <section class="cases-section" id="casi" aria-labelledby="esempi">
-      <p class="eyebrow">Due esempi</p>
-      <h2 id="esempi">Che cosa prova una fonte?</h2>
-      <div class="cases">
-        <article class="case">
-          <p class="case-tag">01 / Florianópolis</p>
-          <h3>Un busto di Marianne</h3>
-          <dl>
-            <dt>Il catalogo</dt>
-            <dd>Il Museu Histórico de Santa Catarina cataloga il busto come <i lang="fr">Marianne – République</i> e riporta nel campo «Artista» la dicitura «Fonderies du Val d’Osne – Voltaire – Paris».</dd>
-            <dt>Il documento da cercare</dt>
-            <dd>L’attribuzione non ricostruisce il percorso del busto fino a Florianópolis. Un atto di acquisto, un inventario datato o un registro di consegna potrebbe chiarire come e quando entrò nel patrimonio pubblico.</dd>
-          </dl>
-          <p class="source"><a href="https://aaesc.org/wp-content/uploads/2025/08/Catlogo-AcervodoMuseuHistricodeSantaCatarina.pdf#page=101">Catalogo del museo, pp. 194–195 (PDF, in portoghese)</a></p>
+
+  <!-- 3 · DATA BAND -->
+  <section class="stat-band">
+    <div class="wrap">
+      <div class="stat"><div class="num" data-stat="total">—</div><div class="lbl">Opere catalogate</div></div>
+      <div class="stat"><div class="num" data-stat="com_imagem">—</div><div class="lbl">Con riproduzione</div></div>
+      <div class="stat"><div class="num" data-stat="paises">—</div><div class="lbl">Paesi</div></div>
+      <div class="stat"><div class="num" data-stat="periodo">—</div><div class="lbl">Periodo coperto</div></div>
+      <div class="stat"><div class="num" data-stat="recorte_tese_brasil_1822_1922">—</div><div class="lbl">Mármore à Margem · Brasile (1822–1922)</div></div>
+    </div>
+  </section>
+  <div id="atlas-lens" class="atlas-lens wrap" aria-label="Distribuzione interattiva delle opere"></div>
+  <p class="band-note wrap">I primi quattro dati descrivono <strong>Mnemosyne Viva</strong>, l’atlante transnazionale. Il quinto indica quante schede restituisce il filtro della tesi di dottorato <em>Mármore à Margem</em> (Brasile, 1822–1922).</p>
+
+  <!-- 4 · ATLAS & DOCTORAL STRAND -->
+  <section class="block alt" id="recorte-tese">
+    <div class="wrap narrow">
+      <span class="label">Progetto di ricerca · ICONOCRACIA</span>
+      <h2>L’atlante e la tesi</h2>
+      <figure class="inscriptio-banner phylactery-wrap">
+        <svg class="phylactery" viewBox="0 0 760 120" role="img" aria-labelledby="t-ph-home-tese">
+          <title id="t-ph-home-tese">In marmore regnat, in iure tacet</title>
+          <path class="ribbon-fold" d="M65 30 L15 44 L34 60 L14 80 L65 86 Z"/>
+          <path class="ribbon-fold" d="M695 30 L745 44 L726 60 L746 80 L695 86 Z"/>
+          <path class="ribbon-body" d="M58 26 Q380 4 702 26 L702 92 Q380 70 58 92 Z"/>
+          <path class="ribbon-crease" d="M58 26 L65 30 M58 92 L65 86 M702 26 L695 30 M702 92 L695 86"/>
+          <path id="ph-home-tese" d="M78 68 Q380 46 682 68" fill="none"/>
+          <text class="ribbon-text" font-size="34">
+            <textPath href="#ph-home-tese" startOffset="50%" text-anchor="middle" lang="la">
+              In marmore regnat <tspan class="sub-lex">· IN IURE TACET</tspan>
+            </textPath>
+          </text>
+        </svg>
+        <figcaption class="phylactery-caption">Nel marmo regna, nel diritto tace</figcaption>
+      </figure>
+      <p class="pullquote">
+        «Nel marmo regna, nel diritto tace. La storia del diritto inscrive le norme nelle immagini, nei monumenti e negli emblemi della sovranità.»
+      </p>
+      <p><strong>ICONOCRACIA</strong> è un progetto di ricerca di lungo periodo su come le immagini plasmano l’autorità giuridica. Il suo atlante transnazionale, <strong>Mnemosyne Viva</strong>, riunisce monete, monumenti e stampe di paesi ed epoche diversi. Ogni scheda distingue le fonti documentarie dall’interpretazione.</p>
+      <p>Nella tesi di dottorato al PPGD/UFSC, <strong><em>Mármore à Margem: Alegorias femininas no Brasil (1822–1922)</em></strong> [Dal marmo ai margini. Allegorie femminili in Brasile, 1822–1922], <a href="https://anavanzin.com" target="_blank" rel="noopener"><strong>Ana Vanzin</strong> ↗</a> affronta una domanda del progetto. Dall’indipendenza del Brasile al suo centenario, perché le figure femminili incarnavano l’autorità pubblica mentre le donne subivano restrizioni dei diritti civili e politici?</p>
+      <div class="cta-row">
+        <a class="btn btn-dark" href="/it/sobre">Progetto, metodo e tesi</a>
+        <a class="btn btn-ghost" href="/it/marmore-a-margem">Saggio sulla tesi · Mármore à Margem →</a>
+        <a class="btn btn-ghost" href="/it/acervo?recorte=tese">Filtra le opere brasiliane del 1822–1922 ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 · OPERATIONS -->
+  <section class="block">
+    <div class="wrap split">
+      <div>
+        <span class="label">Come leggiamo le immagini</span>
+        <h2>Ingressi, rifiuti, coesistenze</h2>
+        <figure class="inscriptio-banner phylactery-wrap">
+          <svg class="phylactery" viewBox="0 0 760 120" role="img" aria-labelledby="t-ph-home-oper">
+            <title id="t-ph-home-oper">Patria feminea, civitas masculina</title>
+            <path class="ribbon-fold" d="M65 30 L15 44 L34 60 L14 80 L65 86 Z"/>
+            <path class="ribbon-fold" d="M695 30 L745 44 L726 60 L746 80 L695 86 Z"/>
+            <path class="ribbon-body" d="M58 26 C230 4 530 48 702 26 L702 92 C530 114 230 70 58 92 Z"/>
+            <path class="ribbon-crease" d="M58 26 L65 30 M58 92 L65 86 M702 26 L695 30 M702 92 L695 86"/>
+            <path id="ph-home-oper" d="M78 68 C240 46 520 90 682 68" fill="none"/>
+            <text class="ribbon-text" font-size="34">
+              <textPath href="#ph-home-oper" startOffset="50%" text-anchor="middle" lang="la">
+                Patria feminea <tspan class="sub-lex">· CIVITAS MASCULINA</tspan>
+              </textPath>
+            </text>
+          </svg>
+          <figcaption class="phylactery-caption">Patria femminile, cittadinanza maschile</figcaption>
+        </figure>
+        <p>Quale operazione compie l’immagine? In quali circostanze si ricorre a un corpo femminile per una funzione dello Stato? Quando si evita o si cancella il corpo atteso? Quando corpi contraddittori servono lo stesso Stato nello stesso periodo?</p>
+        <p class="micro-note">I tre regimi (fondativo, normativo e militare) sono repertori interpretativi costruiti attraverso la lettura ravvicinata delle immagini. <strong>Non descrivono fasi successive</strong>. La controallegoria ne mette alla prova i limiti. L’archivio conserva le classificazioni storiche.</p>
+        <a class="btn btn-ghost" href="/it/acervo">Filtra per classificazione di catalogo</a>
+      </div>
+      <div class="panel regimes">
+        <p><strong>Ingressi</strong><span>quando lo Stato può ricorrere al corpo femminile per svolgere una sua funzione</span></p>
+        <p><strong>Rifiuti</strong><span>quando il corpo atteso viene eluso, distrutto o svuotato di senso. I meccanismi di rifiuto sono ancora oggetto di indagine</span></p>
+        <p><strong>Coesistenze</strong><span>quando corpi incompatibili servono lo stesso Stato sullo stesso supporto nello stesso periodo</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · CONCEPTS -->
+  <section class="block alt">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Quadro teorico</span>
+        <h2>I concetti e i loro intrecci</h2>
+        <p>La tesi mette in relazione quattro concetti. Il suo contributo consiste nel modo in cui li articola e ne verifica empiricamente le relazioni attraverso il corpus.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <span class="numeral" aria-hidden="true">I</span>
+          <svg class="card-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path class="emblem-line" d="M2 16 Q16 5 30 16 Q16 27 2 16 Z"/>
+            <circle class="emblem-line" cx="16" cy="16" r="4.6"/>
+            <circle class="emblem-fill" cx="16" cy="16" r="1.8"/>
+          </svg>
+          <span class="tag">Concetto</span>
+          <h3>Contratto sessuale visivo</h3>
+          <div class="inscriptio-pill phylactery-wrap">
+            <svg class="phylactery" viewBox="0 0 340 56" role="img" aria-label="Imago imperat, femina excluditur">
+              <path class="ribbon-fold" d="M26 12 L4 20 L13 28 L4 36 L26 40 Z"/>
+              <path class="ribbon-fold" d="M314 12 L336 20 L327 28 L336 36 L314 40 Z"/>
+              <path class="ribbon-body" d="M22 10 Q170 1 318 10 L318 42 Q170 33 22 42 Z"/>
+              <path id="ph-home-cp1" d="M30 31 Q170 22 310 31" fill="none"/>
+              <text class="ribbon-text" font-size="17">
+                <textPath href="#ph-home-cp1" startOffset="50%" text-anchor="middle" lang="la">
+                  Imago imperat <tspan class="sub-lex">· FEMINA EXCLUDITUR</tspan>
+                </textPath>
+              </text>
+            </svg>
+          </div>
+          <p>L’estensione visiva del contratto sessuale. L’allegoria femminile rende naturale sul piano estetico il patto di esclusione descritto dalla teoria politica. La donna diviene emblema proprio per rimuoverne il corpo storico.</p>
         </article>
-        <article class="case">
-          <p class="case-tag">02 / Brasile, 1890</p>
-          <h3>La fabbricazione di moneta senza autorizzazione</h3>
-          <dl>
-            <dt>La norma</dt>
-            <dd>L’art. 239 del Codice penale brasiliano del 1890 puniva chi fabbricava moneta senza legittima autorizzazione anche se il materiale, la forma, il peso e il valore intrinseco coincidevano con quelli della moneta autentica.</dd>
-            <dt>Il limite della fonte</dt>
-            <dd>La somiglianza materiale non sostituiva l’autorizzazione. La norma non dimostra che l’effigie autenticasse la moneta, né documenta il trattamento di un esemplare concreto. Per quest’ultimo servirebbe, per esempio, un fascicolo giudiziario con la relativa perizia.</dd>
-          </dl>
-          <p class="source"><a href="https://legis.senado.gov.br/norma/389719/publicacao/15629240">Decreto n. 847/1890, art. 239 (in portoghese)</a></p>
+        <article class="card">
+          <span class="numeral" aria-hidden="true">II</span>
+          <svg class="card-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path class="emblem-line" d="M16 5 v21 M9 26 h14 M5 10 h22"/>
+            <path class="emblem-line" d="M5 10 L2 18 a4 3 0 0 0 6 0 Z"/>
+            <path class="emblem-line" d="M27 10 L24 18 a4 3 0 0 0 6 0 Z"/>
+            <circle class="emblem-fill" cx="16" cy="6" r="1.7"/>
+          </svg>
+          <span class="tag">Concetto</span>
+          <h3>Femminilità di Stato</h3>
+          <div class="inscriptio-pill phylactery-wrap">
+            <svg class="phylactery" viewBox="0 0 340 56" role="img" aria-label="Dea in foro, mulier sub tutela">
+              <path class="ribbon-fold" d="M26 12 L4 20 L13 28 L4 36 L26 40 Z"/>
+              <path class="ribbon-fold" d="M314 12 L336 20 L327 28 L336 36 L314 40 Z"/>
+              <path class="ribbon-body" d="M22 10 Q170 1 318 10 L318 42 Q170 33 22 42 Z"/>
+              <path id="ph-home-cp2" d="M30 31 Q170 22 310 31" fill="none"/>
+              <text class="ribbon-text" font-size="17">
+                <textPath href="#ph-home-cp2" startOffset="50%" text-anchor="middle" lang="la">
+                  Dea in foro <tspan class="sub-lex">· MULIER SUB TUTELA</tspan>
+                </textPath>
+              </text>
+            </svg>
+          </div>
+          <p>Lo Stato si rappresenta al femminile, come Repubblica, Giustizia o Nazione, mentre le sue istituzioni organizzano la subordinazione delle donne. Questa femminilità emblematica diventa la facciata dell’ordine giuridico.</p>
+        </article>
+        <article class="card">
+          <span class="numeral" aria-hidden="true">III</span>
+          <svg class="card-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path class="emblem-line" d="M16 4 L28 9 V16 Q28 25 16 29 Q4 25 4 16 V9 Z"/>
+            <path class="emblem-line" d="M16 4 V29"/>
+            <circle class="emblem-fill" cx="16" cy="16" r="1.8"/>
+          </svg>
+          <span class="tag">Concetto</span>
+          <h3>Contratto razziale visivo</h3>
+          <div class="inscriptio-pill phylactery-wrap">
+            <svg class="phylactery" viewBox="0 0 340 56" role="img" aria-label="Corpus Brasiliae, ius virorum">
+              <path class="ribbon-fold" d="M26 12 L4 20 L13 28 L4 36 L26 40 Z"/>
+              <path class="ribbon-fold" d="M314 12 L336 20 L327 28 L336 36 L314 40 Z"/>
+              <path class="ribbon-body" d="M22 10 Q170 1 318 10 L318 42 Q170 33 22 42 Z"/>
+              <path id="ph-home-cp3" d="M30 31 Q170 22 310 31" fill="none"/>
+              <text class="ribbon-text" font-size="17">
+                <textPath href="#ph-home-cp3" startOffset="50%" text-anchor="middle" lang="la">
+                  Corpus Brasiliae <tspan class="sub-lex">· IUS VIRORUM</tspan>
+                </textPath>
+              </text>
+            </svg>
+          </div>
+          <p>Il biancore costitutivo dell’allegoria che si pretende «universale». La figura apparentemente neutra dello Stato reca un segno razziale e i suoi modelli neoclassici attraversano l’Atlantico. Se il contratto sessuale visivo rivela il genere del patto, il contratto razziale visivo ne espone la dimensione razziale e la colonialità dello sguardo iscritta nella forma.</p>
+        </article>
+        <article class="card">
+          <span class="numeral" aria-hidden="true">IV</span>
+          <svg class="card-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path class="emblem-line" d="M16 4 L26 14 L16 29 L6 14 Z"/>
+            <path class="emblem-line" d="M6 14 H26 M16 4 V29"/>
+            <circle class="emblem-fill" cx="16" cy="14" r="1.6"/>
+          </svg>
+          <span class="tag">Concetto</span>
+          <h3>Purificazione classica</h3>
+          <div class="inscriptio-pill phylactery-wrap">
+            <svg class="phylactery" viewBox="0 0 340 56" role="img" aria-label="Matrix errans, lex immobilis">
+              <path class="ribbon-fold" d="M26 12 L4 20 L13 28 L4 36 L26 40 Z"/>
+              <path class="ribbon-fold" d="M314 12 L336 20 L327 28 L336 36 L314 40 Z"/>
+              <path class="ribbon-body" d="M22 10 Q170 1 318 10 L318 42 Q170 33 22 42 Z"/>
+              <path id="ph-home-cp4" d="M30 31 Q170 22 310 31" fill="none"/>
+              <text class="ribbon-text" font-size="17">
+                <textPath href="#ph-home-cp4" startOffset="50%" text-anchor="middle" lang="la">
+                  Matrix errans <tspan class="sub-lex">· LEX IMMOBILIS</tspan>
+                </textPath>
+              </text>
+            </svg>
+          </div>
+          <p>Con questa operazione formale il regime iconocratico sottrae alla figura femminile la sua densità storica, la biografia, la materialità e la soggettività. La fissa su una superficie allegorica eterna, funzionale alla sovranità. Gli effetti si osservano e si misurano nella rigidità della postura, nella cancellazione del gesto e nell’uniformità dei volti. Su questa base si possono confrontare gli altri tre concetti nell’archivio.</p>
+        </article>
+        <article class="card">
+          <span class="numeral" aria-hidden="true">V</span>
+          <svg class="card-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <circle class="emblem-line" cx="11" cy="12" r="7"/>
+            <circle class="emblem-line" cx="21" cy="12" r="7"/>
+            <circle class="emblem-line" cx="11" cy="20" r="7"/>
+            <circle class="emblem-line" cx="21" cy="20" r="7"/>
+          </svg>
+          <span class="tag">Intersezione</span>
+          <h3>Dove si incontrano i concetti</h3>
+          <div class="inscriptio-pill phylactery-wrap phylactery-wrap--wide">
+            <svg class="phylactery" viewBox="0 0 420 56" role="img" aria-label="Veritas temporis filia">
+              <path class="ribbon-fold" d="M28 12 L6 20 L16 28 L6 36 L28 40 Z"/>
+              <path class="ribbon-fold" d="M392 12 L414 20 L404 28 L414 36 L392 40 Z"/>
+              <path class="ribbon-body" d="M24 10 Q210 1 396 10 L396 42 Q210 33 24 42 Z"/>
+              <path id="ph-home-cp5" d="M32 31 Q210 22 388 31" fill="none"/>
+              <text class="ribbon-text" font-size="18">
+                <textPath href="#ph-home-cp5" startOffset="50%" text-anchor="middle" lang="la">
+                  Veritas temporis filia <tspan class="sub-lex">· DIALETTICA DELL’ATLANTE</tspan>
+                </textPath>
+              </text>
+            </svg>
+          </div>
+          <p>Il contratto sessuale visivo descrive l’economia politica del regime. Il femminile viene convocato come immagine mentre le donne in carne e ossa restano escluse. La femminilità di Stato descrive gli effetti di questa economia sulla soggettività del corpo allegorico. Il contratto razziale visivo ne rivela la distribuzione diseguale su base razziale. La purificazione classica rende i tre effetti misurabili e confrontabili nell’archivio.</p>
         </article>
       </div>
-    </section>
-    <section class="method" aria-labelledby="metodo">
-      <p class="eyebrow">Il metodo</p>
-      <h2 id="metodo">Dall’oggetto al documento</h2>
-      <p>Parto da ciò che l’oggetto mostra, verifico ciò che le fonti attestano e tengo separate le ipotesi ancora aperte. Mi interessa capire, caso per caso, se e come la presenza dell’immagine incidesse sulla qualificazione giuridica dell’oggetto.</p>
-      <p><a href="/acervo" hreflang="pt-BR">Esplora il catalogo di Mnemosyne Viva (in portoghese) ↗</a></p>
-      <p><a href="/marmore-a-margem" hreflang="pt-BR">Leggi il saggio sulla tesi <em lang="pt-BR">Mármore à Margem</em> (in portoghese) ↗</a></p>
-    </section>
-  </div>
+    </div>
+  </section>
+
+  <!-- 7 · CLOSING -->
+  <section class="block closing">
+    <div class="wrap narrow">
+      <span class="label">Ricerca aperta</span>
+      <h2>Dati e codice sono pubblici</h2>
+      <p>I metadati sono disponibili con licenza CC BY 4.0. Ogni scheda indica la provenienza e rimanda all’archivio di conservazione. Codice, schema dei dati e controlli automatici sono disponibili in un repository aperto. Le riproduzioni appartengono alle rispettive istituzioni e riportano i singoli crediti.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/it/acervo">Esplora l’archivio</a>
+        <a class="btn btn-dark" href="https://github.com/anavvanzin/imagens" target="_blank" rel="noopener">Consulta il repository</a>
+      </div>
+    </div>
+  </section>
+
 </main>
-<footer class="foot"><div class="wrap"><span>Progetto di ricerca ICONOCRACIA · Ana Vitória Vanzin Mendes · UFSC</span><a href="https://anavanzin.com/">Sito dell’autrice ↗</a></div></footer>
+
+<footer class="site-footer">
+  <div class="ornamental-divider" aria-hidden="true"><span class="brand-scroll brand-ornament"></span></div>
+  <div class="footer-mark">
+    <span class="brand-seal brand-ornament" aria-hidden="true"></span>
+    <div class="motto">In marmore regnat, in iure tacet · La lettura è metodo, il metodo è ricerca</div>
+  </div>
+  <div class="wrap cols">
+    <div class="fcol">
+      <h4>Mnemosyne Viva</h4>
+      <p class="muted">Atlante transnazionale del progetto di ricerca ICONOCRACIA. La tesi di dottorato Mármore à Margem studia le allegorie femminili in Brasile dal 1822 al 1922.</p>
+    </div>
+    <div class="fcol">
+      <h4>Navigazione</h4>
+      <p><a href="/it/">Home</a> · <a href="/it/acervo">Archivio</a> · <a href="/it/sobre">Ricerca e metodo</a> · <a href="/it/marmore-a-margem">Mármore à Margem</a> · <a href="/it/nachleben">Nachleben</a> · <a href="/it/jogo">Fonderia</a></p>
+    </div>
+    <div class="fcol">
+      <h4>Ricerca e autrice</h4>
+      <p class="muted"><a href="https://anavanzin.com" target="_blank" rel="noopener" class="footer-author-link"><strong>Ana Vanzin</strong> ↗</a> · PPGD/UFSC · Discussione prevista nel 2030<br>
+        Sito personale e saggi <a href="https://anavanzin.com" target="_blank" rel="noopener" class="footer-author-link">anavanzin.com ↗</a><br>
+        Metadati con licenza CC BY 4.0. Le riproduzioni appartengono alle rispettive istituzioni.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/constellations.js?v=20261229-it" defer></script>
+<script src="/assets/app.js?v=20261229-it" defer></script>
+<script src="/assets/constellation-field.js?v=20261229-it" defer></script>
 </body>
 </html>

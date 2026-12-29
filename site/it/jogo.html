@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it" data-lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fonderia · Il dispositivo dell’archivio · Mnemosyne Viva</title>
+<meta name="description" content="Nella Fonderia esplora dieci indicatori visivi attraverso le opere di Mnemosyne Viva, l’atlante del progetto di ricerca ICONOCRACIA.">
+<meta name="author" content="Ana Vanzin (PPGD/UFSC)">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fonderia · Il dispositivo dell’archivio">
+<meta property="og:description" content="Nella Fonderia esplora dieci indicatori visivi attraverso le opere di Mnemosyne Viva, l’atlante del progetto di ricerca ICONOCRACIA.">
+<meta property="og:locale" content="it_IT">
+<meta name="theme-color" content="#b99aee">
+<link rel="canonical" href="https://iconocracia.com/it/jogo">
+<link rel="alternate" hreflang="it" href="https://iconocracia.com/it/jogo">
+<link rel="alternate" hreflang="pt-BR" href="https://iconocracia.com/jogo">
+<link rel="alternate" hreflang="en" href="https://iconocracia.com/en/jogo">
+<script>
+// Night mode initialization to prevent FOUC.
+(function () {
+  var m = null;
+  try { m = localStorage.getItem('iconocracia-modo'); } catch (e) { /* sem armazenamento */ }
+  if (m === 'noite' || (m !== 'dia' && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.setAttribute('data-theme', 'noite');
+})();
+</script>
+<link rel="icon" href="/assets/edelweiss-icon.png" type="image/png">
+<link rel="preload" href="/assets/design-system/fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/design-system/fonts/q5uDsoa5M_tv7IihmnkabARboYF6CsKj.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/design-system/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/style.css?v=20261229-it">
+<link rel="stylesheet" href="/assets/jogo/jogo.css?v=20261031-fundicao">
+<script src="/assets/archive-terms.js?v=20261229-it" defer></script>
+<script src="/assets/italiano.js?v=20261229-it" defer></script>
+<style>@media (max-width: 580px) { .ex-jogo .jogo-hud__acoes, .ex-jogo .jogo-hud__marcas { flex-wrap: wrap; } }</style>
+</head>
+<body class="ex-page ex-jogo">
+<a class="skip-link" href="#main">Vai al contenuto</a>
+
+<header class="ex-header"><a class="ex-brand" href="/it/"><span class="brand-flower brand-ornament" aria-hidden="true"></span><span class="ex-brand-text"><span class="ex-brand-title">MNEMOSYNE VIVA</span><span class="ex-brand-sub">ATLANTE DEL PROGETTO ICONOCRACIA</span></span></a><nav aria-label="Navigazione principale"><a href="/it/">Home</a><a href="/it/acervo">Archivio</a><a href="/it/marmore-a-margem">Mármore à Margem</a><a href="/it/constelacoes" data-constellations-link hidden>Costellazioni</a><a href="/it/sobre">Ricerca e metodo</a><a href="/it/nachleben">Nachleben</a><a href="/it/jogo" aria-current="page">Fonderia</a></nav><button class="ex-night" id="night-toggle" type="button" aria-pressed="false" aria-label="Attiva la modalità notturna"><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.93 4.93l1.77 1.77M17.3 17.3l1.77 1.77M4.93 19.07l1.77-1.77M17.3 6.7l1.77-1.77"/></svg><span class="sr-only" data-theme-label>NOTTE</span></button><a class="ex-lang" href="/jogo" hreflang="pt-BR" lang="pt-BR" aria-label="Ler em português">PT</a><a class="ex-lang" href="/en/jogo" hreflang="en" lang="en" aria-label="Read in English">EN</a><button class="ex-search-shortcut" aria-label="Cerca nell’archivio" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button></header>
+
+<main id="main" class="jogo">
+
+  <section class="jogo-hud" aria-label="Stato della Fonderia">
+    <div class="jogo-hud__bloco">
+      <p class="jogo-hud__etapa"><span id="jogo-etapa-romano">I</span> · <span id="jogo-etapa-nome">Fondativo</span></p>
+      <p class="jogo-hud__lote" id="jogo-lote-titulo">—</p>
+      <p class="jogo-hud__meta" id="jogo-lote-meta"></p>
+    </div>
+    <dl class="jogo-hud__marcas">
+      <div class="jogo-marca"><dt>Tempo</dt><dd id="jogo-tempo">—</dd></div>
+      <div class="jogo-marca"><dt>Colpi</dt><dd id="jogo-carimbos">—</dd></div>
+      <div class="jogo-marca"><dt>Assi a bersaglio</dt><dd id="jogo-eixos">—</dd></div>
+      <div class="jogo-marca"><dt>Combo</dt><dd id="jogo-combo">—</dd></div>
+      <div class="jogo-marca jogo-marca--pontos"><dt>Punti di conio</dt><dd id="jogo-pontos">0</dd></div>
+    </dl>
+    <div class="jogo-hud__acoes">
+      <button type="button" class="btn btn-primary" id="jogo-acao">AVVIA LA FONDERIA</button>
+      <button type="button" class="btn btn-dark" id="jogo-pausa" aria-pressed="false">Pausa</button>
+      <button type="button" class="btn btn-ghost" id="jogo-som" aria-pressed="false">Suono</button>
+      <button type="button" class="btn btn-ghost" id="jogo-mapa">Cronologia</button>
+    </div>
+  </section>
+
+  <div class="jogo-corpo">
+
+    <section class="jogo-palco" aria-labelledby="jogo-palco-titulo">
+      <h2 id="jogo-palco-titulo" class="sr-only">Piano della pressa</h2>
+      <figure class="jogo-platen" id="jogo-platen">
+        <canvas class="jogo-fx" id="jogo-fx" aria-hidden="true"></canvas>
+        <div class="jogo-platen__figs" id="jogo-figs"></div>
+        <div class="jogo-platen__overlays" aria-hidden="true">
+          <div class="jogo-ov jogo-ov--plumb"></div>
+          <div class="jogo-ov jogo-ov--face"></div>
+          <div class="jogo-ov jogo-ov--colunas"></div>
+          <div class="jogo-ov jogo-ov--vinheta"></div>
+          <div class="jogo-ov jogo-ov--moldura"></div>
+          <div class="jogo-ov jogo-ov--legenda" id="jogo-legenda-faixa"></div>
+        </div>
+        <div class="jogo-overlay" id="jogo-overlay" hidden></div>
+      </figure>
+      <figcaption class="jogo-platen__legenda" id="jogo-platen-legenda"></figcaption>
+    </section>
+
+    <section class="jogo-matriz" id="jogo-matriz" aria-labelledby="jogo-matriz-titulo" data-aberta="0">
+      <header class="jogo-matriz__cabecalho">
+        <div class="jogo-matriz__topo">
+          <h2 class="jogo-matriz__titulo" id="jogo-matriz-titulo">Matrice della Fonderia</h2>
+          <button type="button" class="btn btn-ghost jogo-gaveta" id="jogo-gaveta" aria-expanded="false" aria-controls="jogo-matriz">Matrice ▲</button>
+        </div>
+        <p class="jogo-matriz__nota" id="jogo-matriz-nota"></p>
+      </header>
+      <ul class="jogo-alavancas" id="jogo-alavancas"></ul>
+      <p class="jogo-matriz__rodape" id="jogo-matriz-rodape"></p>
+    </section>
+
+  </div>
+
+  <section class="jogo-regra">
+    <h2 class="sr-only">L’esperimento</h2>
+    <figure class="inscriptio-banner phylactery-wrap">
+      <svg class="phylactery" viewBox="0 0 680 110" role="img" aria-labelledby="t-ph-jogo-regra">
+        <title id="t-ph-jogo-regra">Matrix errans, lex immobilis</title>
+        <path class="ribbon-fold" d="M60 28 L14 40 L32 54 L12 72 L60 78 Z"/>
+        <path class="ribbon-fold" d="M620 28 L666 40 L648 54 L668 72 L620 78 Z"/>
+        <path class="ribbon-body" d="M54 24 Q340 6 626 24 L626 84 Q340 66 54 84 Z"/>
+        <path class="ribbon-crease" d="M54 24 L60 28 M54 84 L60 78 M626 24 L620 28 M626 84 L620 78"/>
+        <path id="ph-jogo-regra" d="M72 61 Q340 43 608 61" fill="none"/>
+        <text class="ribbon-text" font-size="32">
+          <textPath href="#ph-jogo-regra" startOffset="50%" text-anchor="middle" lang="la">
+            Matrix errans <tspan class="sub-lex">· LEX IMMOBILIS</tspan>
+          </textPath>
+        </text>
+      </svg>
+      <figcaption class="phylactery-caption">La matrice vaga, la legge resta immobile</figcaption>
+    </figure>
+    <p>FUNDIÇÃO («Fonderia» · <em>Matrix errans, lex immobilis</em>, «La matrice vaga, la legge resta immobile») mette in gioco la <strong>purificazione classica</strong>, l’operazione con cui lo Stato sottrae alla figura la sua femminilità storica e la fissa su una superficie allegorica eterna. Le dieci leve corrispondono ai dieci indicatori di purificazione dell’archivio. Il conio (<em>matrice</em>) di ogni lotto riprende la codifica dell’oggetto con autore, data e note registrati nel corpus. I valori sono <strong>atti interpretativi situati</strong> e rimangono distinti, senza confluire in un punteggio unico.</p>
+  </section>
+
+</main>
+
+<dialog class="jogo-dialog jogo-dossie" id="jogo-dossie" aria-labelledby="jogo-dossie-titulo">
+  <div class="jogo-dossie__corpo" id="jogo-dossie-corpo"></div>
+  <div class="jogo-dossie__acoes">
+    <button type="button" class="btn btn-ghost" id="jogo-dossie-repetir">Ripeti</button>
+    <button type="button" class="btn btn-primary" id="jogo-dossie-proximo">Lotto successivo</button>
+    <button type="button" class="btn btn-ghost" id="jogo-dossie-fechar">Chiudi</button>
+  </div>
+</dialog>
+
+<dialog class="jogo-dialog jogo-mapa-dialog" id="jogo-mapa-dialog" aria-labelledby="jogo-mapa-titulo">
+  <h2 id="jogo-mapa-titulo" class="jogo-dialog__titulo">Cronologia</h2>
+  <p class="jogo-dialog__nota">I lotti di ogni fase seguono l’ordine cronologico. Ogni coniazione sblocca il lotto successivo.</p>
+  <div id="jogo-mapa-lista"></div>
+  <div class="jogo-dossie__acoes">
+    <button type="button" class="btn btn-ghost" id="jogo-mapa-fechar">Chiudi</button>
+  </div>
+</dialog>
+
+<dialog class="jogo-dialog" id="jogo-controles" aria-labelledby="jogo-controles-titulo">
+  <h2 id="jogo-controles-titulo" class="jogo-dialog__titulo">Comandi</h2>
+  <dl class="jogo-controles__lista">
+    <div><dt>1…0 / Q…P</dt><dd>seleziona una leva (nella fase IV usa 4 per l’asse R)</dd></div>
+    <div><dt>Spazio / Invio</dt><dd>colpisci l’asse selezionato</dd></div>
+    <div><dt>R</dt><dd>rifiuta (fase IV)</dd></div>
+    <div><dt>Frecce</dt><dd>sposta la selezione</dd></div>
+    <div><dt>Esc</dt><dd>pausa</dd></div>
+    <div><dt>?</dt><dd>questo elenco</dd></div>
+  </dl>
+  <p class="jogo-dialog__nota">Il tempo scorre durante il gioco. Si ferma quando apri il dossier, cambi scheda o metti in pausa la pressa.</p>
+  <div class="jogo-dossie__acoes">
+    <button type="button" class="btn btn-ghost" id="jogo-controles-fechar">Chiudi</button>
+  </div>
+</dialog>
+
+<pre class="jogo-debug" id="jogo-debug" hidden></pre>
+
+<footer class="site-footer">
+  <div class="ornamental-divider" aria-hidden="true"><span class="brand-scroll brand-ornament"></span></div>
+  <div class="footer-mark">
+    <span class="brand-seal brand-ornament" aria-hidden="true"></span>
+    <figure class="phylactery-wrap phylactery-wrap--footer">
+      <svg class="phylactery" viewBox="0 0 680 110" role="img" aria-labelledby="t-ph-jogo-foot">
+        <title id="t-ph-jogo-foot">Matrix errans, lex immobilis · Imago animi vultus</title>
+        <path class="ribbon-fold" d="M60 28 L14 40 L32 54 L12 72 L60 78 Z"/>
+        <path class="ribbon-fold" d="M620 28 L666 40 L648 54 L668 72 L620 78 Z"/>
+        <path class="ribbon-body" d="M54 24 Q340 6 626 24 L626 84 Q340 66 54 84 Z"/>
+        <path class="ribbon-crease" d="M54 24 L60 28 M54 84 L60 78 M626 24 L620 28 M626 84 L620 78"/>
+        <path id="ph-jogo-foot" d="M72 61 Q340 43 608 61" fill="none"/>
+        <text class="ribbon-text" font-size="28">
+          <textPath href="#ph-jogo-foot" startOffset="50%" text-anchor="middle" lang="la">
+            Matrix errans, lex immobilis <tspan class="sub-lex">· IMAGO ANIMI VULTUS</tspan>
+          </textPath>
+        </text>
+      </svg>
+      <figcaption class="phylactery-caption motto">La matrice vaga, la legge resta immobile · Il volto è lo specchio dell’anima</figcaption>
+    </figure>
+  </div>
+  <div class="wrap cols">
+    <div class="fcol">
+      <h4>Mnemosyne Viva</h4>
+      <p class="muted">Atlante transnazionale del progetto di ricerca ICONOCRACIA. La tesi di dottorato Mármore à Margem studia le allegorie femminili in Brasile dal 1822 al 1922.</p>
+    </div>
+    <div class="fcol">
+      <h4>Navigazione</h4>
+      <p><a href="/it/">Home</a> · <a href="/it/acervo">Archivio</a> · <a href="/it/sobre">Ricerca e metodo</a> · <a href="/it/nachleben">Nachleben</a> · <a href="/it/jogo">Fonderia</a></p>
+    </div>
+    <div class="fcol">
+      <h4>Ricerca e autrice</h4>
+      <p class="muted"><a href="https://anavanzin.com" target="_blank" rel="noopener" class="footer-author-link"><strong>Ana Vanzin</strong> ↗</a> · PPGD/UFSC<br>
+        Sito personale e saggi <a href="https://anavanzin.com" target="_blank" rel="noopener" class="footer-author-link">anavanzin.com ↗</a><br>
+        Metadati con licenza CC BY 4.0. Le riproduzioni appartengono alle rispettive istituzioni.</p>
+    </div>
+  </div>
+</footer>
+
+<script src="/assets/constellations.js?v=20261229-it" defer></script>
+<script src="/assets/app.js?v=20261229-it" defer></script>
+<script src="/assets/constellation-field.js?v=20261229-it" defer></script>
+<script type="module" src="/assets/jogo/jogo.js?v=20261229-it"></script>
+</body>
+</html>

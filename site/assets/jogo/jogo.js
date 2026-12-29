@@ -5,6 +5,7 @@
  * conduz a máquina de fases. Toda a jogabilidade vive em press.js; aqui só
  * há ligação entre simulação, desenho, som e o que o jogador vê.
  */
+const localLabel = globalThis.IconocraciaIT?.label ?? (value => value);
 
 import {
   EIXOS,
@@ -21,8 +22,8 @@ import {
   serializarProgresso,
   tick,
 } from './press.js';
-import { carregarManifesto, agruparPorEtapa, lotePorId, posicaoDe } from './levels.js';
-import { criarRender } from './render.js';
+import { carregarManifesto, agruparPorEtapa, lotePorId, posicaoDe } from './levels.js?v=20261229-it';
+import { criarRender } from './render.js?v=20261229-it';
 import { criarAudio, criarEfeitos } from './fx.js';
 
 const CHAVE_PROGRESSO = 'iconocracia:fundicao:v1';
@@ -230,7 +231,7 @@ function alternarPausa() {
   if (estado.fase !== FASES.STRIKING && estado.fase !== FASES.BRIEFING) return;
   estado.pausado = !estado.pausado;
   refs.pausa.setAttribute('aria-pressed', estado.pausado ? 'true' : 'false');
-  refs.pausa.textContent = estado.pausado ? 'Continuar' : 'Pausar';
+  refs.pausa.textContent = estado.pausado ? localLabel('Continuar') : localLabel('Pausar');
   pintar();
 }
 
@@ -239,7 +240,7 @@ function mostrarDossie() {
   render.pintarDossie(estado);
   const proximo = lotes[estado.posicao + 1];
   refs.dossieProximo.hidden = false;
-  refs.dossieProximo.textContent = proximo ? 'PRÓXIMO LOTE' : 'CONCLUIR CAMPANHA';
+  refs.dossieProximo.textContent = proximo ? localLabel('PRÓXIMO LOTE') : localLabel('CONCLUIR CAMPANHA');
   if (!refs.dossie.open) refs.dossie.showModal();
 }
 
@@ -271,13 +272,13 @@ function mostrarFimDeCampanha() {
   titulo.tabIndex = -1;
   titulo.setAttribute('autofocus', '');
   const completa = lotes.every((lote) => progresso.concluidos[lote.id]);
-  titulo.textContent = completa ? 'Campanha concluída' : 'Fim do percurso';
+  titulo.textContent = completa ? localLabel('Campanha concluída') : localLabel('Fim do percurso');
   const texto = document.createElement('p');
   texto.className = 'jogo-dossie__descricao';
   texto.textContent =
     completa
-      ? 'Todos os lotes foram cunhados. A campanha lista objetos e citações, e não um número sobre o acervo.'
-      : 'Ainda há lotes por cunhar. Feche o dossiê e consulte o mapa para continuar a campanha.';
+      ? localLabel('Todos os lotes foram cunhados. A campanha lista objetos e citações, e não um número sobre o acervo.')
+      : localLabel('Ainda há lotes por cunhar. Feche o dossiê e consulte o mapa para continuar a campanha.');
   caixas.append(titulo, texto);
   refs.dossieProximo.hidden = true;
   if (!refs.dossie.open) refs.dossie.showModal();
@@ -293,11 +294,11 @@ function carregarLote(posicao, opcoes = {}) {
   estado = criarEstado(lote, posicao, lotes.length);
   estado.pausado = false;
   refs.pausa.setAttribute('aria-pressed', 'false');
-  refs.pausa.textContent = 'Pausar';
+  refs.pausa.textContent = localLabel('Pausar');
   definirImagem(lote);
   render.montarAlavancas(manifesto.eixos, estado);
   efeitos.limpar();
-  refs.legenda.textContent = [lote.regime, lote.year ? String(lote.year) : null].filter(Boolean).join(' · ');
+  refs.legenda.textContent = [localLabel(lote.regime), lote.year ? String(lote.year) : null].filter(Boolean).join(' · ');
   pintar();
   const estadoCarregado = estado;
   efeitos.medir();
@@ -320,7 +321,7 @@ function carregarLote(posicao, opcoes = {}) {
 function pintar() {
   if (!estado) return;
   refs.pausa.setAttribute('aria-pressed', String(estado.pausado));
-  refs.pausa.textContent = estado.pausado ? 'Continuar' : 'Pausar';
+  refs.pausa.textContent = estado.pausado ? localLabel('Continuar') : localLabel('Pausar');
   render.pintarHud(estado);
   render.pintarAlavancas(estado);
   render.pintarPlaten(estado);
@@ -330,8 +331,8 @@ function pintar() {
   const contra = ehContraAlegoria(estado.lote);
   const emJogo = estado.fase === FASES.STRIKING;
   refs.acao.textContent = estado.fase === FASES.BRIEFING
-    ? 'COMEÇAR A FUNDIÇÃO'
-    : contra ? 'RECUSAR (R)' : 'ESTAMPAR (Espaço)';
+    ? localLabel('COMEÇAR A FUNDIÇÃO')
+    : contra ? localLabel('RECUSAR (R)') : localLabel('ESTAMPAR (Espaço)');
   refs.acao.disabled = estado.pausado || !(estado.fase === FASES.BRIEFING || emJogo);
   const inicioOverlay = refs.overlay.querySelector('[data-acao="comecar"]');
   if (inicioOverlay) inicioOverlay.disabled = refs.acao.disabled;
@@ -466,7 +467,7 @@ function focarSelecao() {
   if (window.matchMedia('(max-width: 860px)').matches && estado.fase === FASES.STRIKING && !estado.pausado) {
     refs.matriz.dataset.aberta = '1';
     refs.gaveta.setAttribute('aria-expanded', 'true');
-    refs.gaveta.textContent = 'Matriz ▼';
+    refs.gaveta.textContent = localLabel('Matriz ▼');
     pintar();
   }
   const botao = refs.alavancas.querySelector('[data-eixo="' + EIXOS[estado.eixoSelecionado] + '"]');
@@ -480,7 +481,7 @@ function ligarEntrada() {
   refs.som.addEventListener('click', () => {
     const mudo = audio.alternar();
     refs.som.setAttribute('aria-pressed', mudo ? 'false' : 'true');
-    refs.som.textContent = mudo ? 'Som' : 'Som ligado';
+    refs.som.textContent = mudo ? localLabel('Som') : localLabel('Som ligado');
   });
   refs.mapa.addEventListener('click', () => {
     render.pintarLinhaTempo(grupos, { concluidos: progresso.concluidos, liberados: lotesLiberados() });
@@ -495,7 +496,7 @@ function ligarEntrada() {
     const aberta = refs.matriz.dataset.aberta === '1';
     refs.matriz.dataset.aberta = aberta ? '0' : '1';
     refs.gaveta.setAttribute('aria-expanded', aberta ? 'false' : 'true');
-    refs.gaveta.textContent = aberta ? 'Matriz ▲' : 'Matriz ▼';
+    refs.gaveta.textContent = aberta ? localLabel('Matriz ▲') : localLabel('Matriz ▼');
     pintar();
   });
 
@@ -553,6 +554,9 @@ async function iniciar() {
     mostrarFalhaDeCarga(erro);
     return;
   }
+  if (globalThis.IconocraciaIT) {
+    manifesto.eixos = manifesto.eixos.map(e => ({ ...e, nome: localLabel(e.nome), tratamento: localLabel(e.tratamento) }));
+  }
   lotes = manifesto.lotes;
   grupos = agruparPorEtapa(lotes);
   render.registrarEixos(manifesto.eixos);
@@ -572,16 +576,16 @@ function mostrarFalhaDeCarga(erro) {
   caixa.className = 'jogo-aviso';
   const titulo = document.createElement('h2');
   titulo.className = 'jogo-aviso__titulo';
-  titulo.textContent = 'O gabinete não conseguiu abrir';
+  titulo.textContent = localLabel('O gabinete não conseguiu abrir');
   const texto = document.createElement('p');
   texto.className = 'jogo-aviso__texto';
   texto.textContent =
-    (erro && erro.message ? erro.message : 'Falha desconhecida.') +
-    ' O acervo continua disponível na página principal.';
+    (erro && erro.message ? erro.message : localLabel('Falha desconhecida.')) +
+    localLabel(' O acervo continua disponível na página principal.');
   const voltar = document.createElement('a');
   voltar.className = 'btn btn-primary jogo-aviso__acao';
-  voltar.href = 'index.html';
-  voltar.textContent = 'VOLTAR AO ACERVO';
+  voltar.href = globalThis.IconocraciaIT ? '/it/acervo' : 'index.html';
+  voltar.textContent = localLabel('VOLTAR AO ACERVO');
   caixa.append(titulo, texto, voltar);
   refs.overlay.append(caixa);
 }

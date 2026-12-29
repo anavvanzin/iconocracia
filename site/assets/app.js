@@ -11,9 +11,10 @@
   const publication = window.IconocraciaPublication;
   const $ = (selector) => document.querySelector(selector);
   const isEn = () => document.documentElement?.getAttribute('data-lang') === 'en' || document.documentElement?.lang?.startsWith('en');
-  const tr = (pt, en) => isEn() ? en : pt;
+  const tr = globalThis.IconocraciaIT?.translate ?? ((pt, en) => isEn() ? en : pt);
   const normalize = (value) => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
   const safeURL = (value) => /^https?:\/\//i.test(value || '');
+  const localLabel = globalThis.IconocraciaIT?.label ?? (value => value);
   const shortTitle = (item) => item.titulo.replace(/\s*\([^)]*\)\s*$/, '');
   const yearOf = (item) => Number(String(item.data).match(/\b\d{4}\b/)?.[0]) || null;
   const centuryOf = (item) => { const year = yearOf(item); return year ? String(Math.floor((year - 1) / 100) + 1) : 'sem-ano'; };
@@ -43,7 +44,7 @@
   }
   function reproduce(item, container, lazy = false) {
     if (!item.tem_imagem) {
-      container.append(node('span', 'ex-missing', 'Sem reprodução disponível. Consulte o arquivo de origem.'));
+      container.append(node('span', 'ex-missing', localLabel('Sem reprodução disponível. Consulte o arquivo de origem.')));
       return;
     }
     const img = node('img');
@@ -59,12 +60,12 @@
       const sourceURL = item.imagem_fonte || item.imagem;
       const imageURL = publication ? publication.imageURL(sourceURL) : (safeURL(sourceURL) ? sourceURL : null);
       if (!fallback && imageURL && imageURL !== img.getAttribute('src')) { fallback = true; img.src = imageURL; }
-      else container.replaceChildren(node('span', 'ex-missing', 'Reprodução indisponível. Consulte o arquivo de origem.'));
+      else container.replaceChildren(node('span', 'ex-missing', localLabel('Reprodução indisponível. Consulte o arquivo de origem.')));
     });
     container.append(img);
   }
   const archiveHref = (query) => {
-    const base = location.pathname.startsWith('/en') ? '/en/acervo' : 'acervo.html';
+    const base = globalThis.IconocraciaIT ? '/it/acervo' : location.pathname.startsWith('/en') ? '/en/acervo' : 'acervo.html';
     return query ? `${base}?${query}` : base;
   };
   function renderAtlasLens(stats) {
@@ -85,7 +86,7 @@
     regimes.forEach((r) => {
       const a = node('a', 'atlas-bar-row');
       a.href = archiveHref('regime=' + encodeURIComponent(r.regime));
-      const label = node('span', 'atlas-bar-label', r.regime);
+      const label = node('span', 'atlas-bar-label', localLabel(r.regime));
       const track = node('span', 'atlas-bar-track');
       const fill = node('span', `atlas-bar-fill atlas-bar-fill--${normalize(r.regime)}`);
       fill.style.width = Math.max(4, Math.round((r.n / maxReg) * 100)) + '%';
@@ -102,7 +103,7 @@
         document.createTextNode(
           tr(
             `Nota metodológica: «Contra-alegoria» (${legacy.n} registros com rótulo legado) opera como teste crítico, não como quarto regime. `,
-            `Methodological note: "Counter-allegory" (${legacy.n} legacy-labeled records) operates as a critical test, not a fourth regime. `,
+            `Methodological note: "Counter-allegory" (${legacy.n} legacy-labeled records) operates as a critical test, not a fourth regime. `, `La controallegoria (${legacy.n} schede con la classificazione storica) è una prova critica dei tre regimi. `,
           ),
         ),
       );
@@ -124,7 +125,7 @@
     countries.forEach((c) => {
       const a = node('a', 'atlas-bar-row');
       a.href = archiveHref('pais=' + encodeURIComponent(c.pais));
-      const label = node('span', 'atlas-bar-label', c.pais);
+      const label = node('span', 'atlas-bar-label', localLabel(c.pais));
       const track = node('span', 'atlas-bar-track');
       const fill = node('span', c.pais === 'Brasil' ? 'atlas-bar-fill atlas-bar-fill--br' : 'atlas-bar-fill');
       fill.style.width = Math.max(4, Math.round((c.n / maxCountry) * 100)) + '%';
@@ -153,10 +154,10 @@
   if (!$('.exhibition')) {
     if (publication && $('[data-constellations-link]')) {
       fetch('data/acervo.json').then(response => {
-        if (!response.ok) throw new Error('Acervo indisponível');
+        if (!response.ok) throw new Error(localLabel('Acervo indisponível'));
         return response.json();
       }).then(data => {
-        if (!Array.isArray(data)) throw new Error('Acervo inválido');
+        if (!Array.isArray(data)) throw new Error(localLabel('Acervo inválido'));
         return publication.loadContext(data);
       }).then(context => publication.showNavigation(context.constellations)).catch(() => {});
     }
@@ -204,7 +205,7 @@
     frame.focus({ preventScroll: true });
   }
 
-  function fillOptions(element, values, label = (value) => value) {
+  function fillOptions(element, values, label = localLabel) {
     [...new Set(values)].filter(Boolean).sort((a, b) => a.localeCompare(b, 'pt', { numeric: true })).forEach((value) => {
       const option = node('option', '', label(value)); option.value = value; element.append(option);
     });
@@ -242,6 +243,7 @@
     if (activeConstellation) url.searchParams.set('constelacao', activeConstellation.slug);
     url.searchParams.delete('buscar');
     history.replaceState(null, '', url);
+    document.dispatchEvent(new Event('iconocracia:url'));
   }
   function filterItems() {
     const query = normalize(fields.q.value);
@@ -304,9 +306,9 @@
       const frame = node('button', 'ex-frame');
       frame.type = 'button'; frame.dataset.id = item.id;
       frame.setAttribute('aria-pressed', String(selected?.id === item.id));
-      frame.setAttribute('aria-label', 'Selecionar ' + item.titulo);
+      frame.setAttribute('aria-label', localLabel('Selecionar ') + item.titulo);
       const image = node('span', 'ex-frame-image'); reproduce(item, image, true);
-      frame.append(image, node('span', 'ex-frame-cap', String(i + 1).padStart(2, '0') + ' / ' + shortTitle(item) + ' · ' + item.pais + ', ' + item.data));
+      frame.append(image, node('span', 'ex-frame-cap', String(i + 1).padStart(2, '0') + ' / ' + shortTitle(item) + ' · ' + localLabel(item.pais) + ', ' + item.data));
       frame.addEventListener('click', () => select(item));
       grid.append(frame);
     });
@@ -317,7 +319,7 @@
     const width = constellation.clientWidth || Math.max(240, document.documentElement.clientWidth - 40);
     constellationWidth = Math.round(width); constellationSmall = small;
     if (!filtered.length) {
-      constellation.append(node('p', 'ex-empty', 'Nenhuma obra encontrada. Experimente outro termo ou limpe os filtros.'));
+      constellation.append(node('p', 'ex-empty', localLabel('Nenhuma obra encontrada. Experimente outro termo ou limpe os filtros.')));
       return;
     }
     const cols = Math.max(1, Math.floor(width / (small ? 160 : 300)));
@@ -339,9 +341,9 @@
       frame.style.left = x + 'px'; frame.style.top = Math.max(0, y) + 'px';
       frame.style.width = w + 'px'; frame.style.setProperty('--rot', rot + 'deg');
       frame.setAttribute('aria-pressed', String(selected?.id === item.id));
-      frame.setAttribute('aria-label', 'Abrir ficha de ' + item.titulo);
+      frame.setAttribute('aria-label', localLabel('Abrir ficha de ') + item.titulo);
       const image = node('span', 'ex-star-image'); reproduce(item, image, true);
-      frame.append(image, node('span', 'ex-frame-cap', String(i + 1).padStart(2, '0') + ' / ' + shortTitle(item) + ' · ' + item.pais + ', ' + item.data));
+      frame.append(image, node('span', 'ex-frame-cap', String(i + 1).padStart(2, '0') + ' / ' + shortTitle(item) + ' · ' + localLabel(item.pais) + ', ' + item.data));
       frame.addEventListener('click', () => { select(item); openRecord(); });
       field.append(frame);
     });
@@ -352,9 +354,9 @@
     filtered.forEach((item) => {
       const button = node('button', 'ex-thumb');
       button.type = 'button'; button.dataset.id = item.id;
-      button.setAttribute('aria-label', 'Selecionar ' + item.titulo);
+      button.setAttribute('aria-label', localLabel('Selecionar ') + item.titulo);
       const frame = node('span', 'ex-thumb-image'); reproduce(item, frame, true);
-      button.append(frame, node('span', 'ex-thumb-title', shortTitle(item)), node('span', 'ex-thumb-meta', item.pais + ', ' + item.data));
+      button.append(frame, node('span', 'ex-thumb-title', shortTitle(item)), node('span', 'ex-thumb-meta', localLabel(item.pais) + ', ' + item.data));
       button.addEventListener('click', () => select(item));
       strip.append(button);
     });
@@ -367,15 +369,15 @@
   function buildBibTeX(item) {
     const key = String(item.id || 'iconocracia').replace(/[^A-Za-z0-9_-]/g, '_');
     const year = yearOf(item) || item.data || 's.d.';
-    const author = item.autoria || 'Autoria não informada';
-    const inst = item.instituicao || 'Acervo Mnemosyne Viva';
+    const author = item.autoria || localLabel('Autoria não informada');
+    const inst = item.instituicao || localLabel('Acervo Mnemosyne Viva');
     const url = item.fonte_url || `https://iconocracia.com/acervo?item=${encodeURIComponent(item.id)}`;
     return [
       `@misc{${key},`,
       `  title = {${item.titulo}},`,
       `  author = {${author}},`,
       `  year = {${year}},`,
-      `  howpublished = {${item.suporte || 'Registro iconográfico'} · ${inst}},`,
+      `  howpublished = {${item.suporte || localLabel('Registro iconográfico')} · ${inst}},`,
       `  note = {${tr('Mnemosyne Viva, atlas do projeto ICONOCRACIA, registro', 'Mnemosyne Viva, atlas of the ICONOCRACIA project, record')} ${item.id}},`,
       `  url = {${url}}`,
       `}`,
@@ -446,8 +448,8 @@
     $('#ex-metadata').replaceChildren();
     $('#ex-source').hidden = !selected || !safeURL(selected.fonte_url);
     if (!selected) {
-      $('#ex-image').append(node('p', 'ex-empty', 'Nenhuma obra encontrada. Experimente outro termo ou limpe os filtros.'));
-      $('#ex-title').textContent = 'Nenhuma obra encontrada';
+      $('#ex-image').append(node('p', 'ex-empty', localLabel('Nenhuma obra encontrada. Experimente outro termo ou limpe os filtros.')));
+      $('#ex-title').textContent = localLabel('Nenhuma obra encontrada');
       $('#ex-author').textContent = $('#ex-date').textContent = $('#ex-description').textContent = '';
       $('#ex-position').textContent = '0 / 0';
       syncURL(); return;
@@ -456,12 +458,12 @@
     // A imagem do palco é o LCP da página — prioridade alta (insight LCPDiscovery).
     $('#ex-image img')?.setAttribute('fetchpriority', 'high');
     $('#ex-title').textContent = shortTitle(selected);
-    $('#ex-author').textContent = selected.autoria || 'Autoria não informada';
-    $('#ex-date').textContent = selected.pais + ', ' + selected.data;
+    $('#ex-author').textContent = selected.autoria || localLabel('Autoria não informada');
+    $('#ex-date').textContent = localLabel(selected.pais) + ', ' + selected.data;
     // A descrição extensa e a citação são preservadas integralmente na ficha.
-    $('#ex-description').textContent = selected.instituicao || 'Instituição não informada';
+    $('#ex-description').textContent = selected.instituicao || localLabel('Instituição não informada');
     $('#ex-source').href = selected.fonte_url || '';
-    const docLayer = [[tr('País', 'Country'), selected.pais], [tr('Data', 'Date'), selected.data], [tr('Tipo de obra', 'Work type'), typeOf(selected)], [tr('Suporte', 'Medium'), selected.suporte]];
+    const docLayer = [[tr('País', 'Country'), localLabel(selected.pais)], [tr('Data', 'Date'), selected.data], [tr('Tipo de obra', 'Work type'), localLabel(typeOf(selected))], [tr('Suporte', 'Medium'), localLabel(selected.suporte)]];
     const readLayer = [
       [tr('Filtro da tese', 'Thesis filter'), inThesisStrand(selected) ? tr('Mármore à Margem · Brasil (1822–1922)', 'Mármore à Margem · Brazil (1822–1922)') : tr('Fora do filtro · atlas Mnemosyne Viva', 'Outside the filter · Mnemosyne Viva atlas')],
       [tr('Classificação catalogada', 'Cataloged classification'), classificationLabel(selected.regime)],
@@ -540,11 +542,11 @@
       for (const [label, value] of [
         [tr('Registro', 'Record ID'), selected.id],
         [tr('Autoria', 'Authorship'), selected.autoria],
-        [tr('País', 'Country'), selected.pais],
+        [tr('País', 'Country'), localLabel(selected.pais)],
         [tr('Data', 'Date'), selected.data],
         [tr('Instituição', 'Institution'), selected.instituicao],
-        [tr('Suporte', 'Medium'), selected.suporte],
-        [tr('Direitos', 'Rights'), selected.direitos],
+        [tr('Suporte', 'Medium'), localLabel(selected.suporte)],
+        [tr('Direitos', 'Rights'), localLabel(selected.direitos)],
         [tr('Crédito da reprodução', 'Reproduction credit'), selected.credito],
         [tr('Nota curatorial', 'Curatorial note'), selected.notas_curatoriais],
         [tr('Citação', 'Citation'), selected.citacao],
@@ -643,7 +645,7 @@
               node('span', 'ex-claim-type', claimTypeLabel(claim.claim_type)),
               node('span', `ex-status-pill ex-status-pill--${claim.status === 'supported' ? 'supported' : 'tentative'}`, claimStatusLabel(claim.status)),
             );
-            li.append(meta, node('p', 'ex-claim-text', claim.claim_text));
+            li.append(meta, node('p', 'ex-claim-text', localLabel(claim.claim_text)));
             claimsUl.append(li);
           });
           panBox.append(claimsUl);
@@ -702,7 +704,7 @@
     if (dialog.open) openRecord(dialog.classList.contains('ex-dialog-image-only'));
   });
   // Create the recovery control here so cached HTML also works with this script.
-  const retry = node('button', '', 'Tentar novamente');
+  const retry = node('button', '', localLabel('Tentar novamente'));
   retry.id = 'retry-acervo'; retry.type = 'button'; retry.hidden = true;
   $('.ex-results-actions').prepend(retry);
   const loadControls = document.querySelectorAll('.ex-filters input, .ex-filters select, .ex-filters button, .ex-view-toggle button, .ex-strand-btn, .ex-arrow, .ex-expand, #ex-open, #ex-more, #ex-compare-toggle, #clear-filters');
@@ -745,8 +747,8 @@
     loadControls.forEach((control) => { control.disabled = true; });
     retry.hidden = true;
     $('#ex-source').hidden = true;
-    $('#ex-title').textContent = 'Carregando acervo';
-    $('#result-count').textContent = 'Carregando acervo…';
+    $('#ex-title').textContent = localLabel('Carregando acervo');
+    $('#result-count').textContent = localLabel('Carregando acervo…');
     let loaded = false, linkedSelection = false;
     try {
       const data = await fetchAcervo(refresh);
@@ -755,7 +757,7 @@
         return { items: publication.publicItems(data), constellations: [] };
       }) : { items: data, constellations: [] };
       activeConstellation = context.constellations.find(entry => entry.slug === requested.get('constelacao')) || null;
-      if (requested.has('constelacao') && !activeConstellation) throw new Error('Percurso indisponível na publicação atual');
+      if (requested.has('constelacao') && !activeConstellation) throw new Error(localLabel('Percurso indisponível na publicação atual'));
       publication?.showNavigation(context.constellations);
       const contextLabel = $('#ex-curatorial-context');
       if (contextLabel) {
@@ -764,21 +766,29 @@
         if (activeConstellation) {
           const link = node('a', '', activeConstellation.title);
           link.href = 'constelacoes.html?slug=' + encodeURIComponent(activeConstellation.slug);
-          contextLabel.append(document.createTextNode('Percurso: '), link);
+          contextLabel.append(document.createTextNode(localLabel('Percurso: ')), link);
         }
       }
       const featured = ['BR-009', 'US-008', 'FR-005', 'BR-005', 'FR-008'];
       const rank = (item) => { const index = featured.indexOf(item.id); return index < 0 ? featured.length : index; };
       items = context.items.slice().sort((a, b) => rank(a) - rank(b));
+      // Index the same terms in every edition so a shared q= keeps its matches.
+      const aliases = globalThis.IconocraciaArchiveTerms ?? {};
+      const regimes = { Fundacional: 'Foundational', Normativo: 'Normative', Militar: 'Military', 'Contra-alegoria': 'Counter-allegory' };
       items.forEach((item) => {
-        item._hay = normalize([item.id, item.titulo, item.autoria, item.pais, item.data, item.instituicao, item.suporte, ...(item.motivos || [])].join(' '));
+        const terms = [item.pais, item.suporte, typeOf(item), item.regime];
+        item._hay = normalize([
+          item.id, item.titulo, item.autoria, item.data, item.instituicao, ...(item.motivos || []),
+          ...terms, ...terms.map(term => Object.hasOwn(aliases, term) ? aliases[term] : ''),
+          regimes[item.regime] || '',
+        ].join(' '));
       });
       Object.values(fields).filter((field) => field.tagName === 'SELECT').forEach((field) => {
         field.replaceChildren(field.options[0]);
       });
       fillOptions(fields.pais, items.map((item) => item.pais));
       fillClassifications(items.map((item) => item.regime));
-      fillOptions(fields.periodo, items.map(centuryOf), (value) => value === 'sem-ano' ? 'Sem ano numérico' : 'Século ' + value);
+      fillOptions(fields.periodo, items.map(centuryOf), (value) => value === 'sem-ano' ? localLabel('Sem ano numérico') : localLabel('Século ') + value);
       fillOptions(fields.tipo, items.map(typeOf));
       Object.entries(fields).forEach(([key, field]) => { field.value = requested.get(key) || ''; });
       activeStrand = requested.get('recorte') === 'tese' ? 'tese' : '';
@@ -792,7 +802,7 @@
       linkedSelection = !!linked && selected?.id === linked.id;
       loaded = true;
     } catch (error) {
-      console.error('Falha ao carregar o acervo', error);
+      console.error(localLabel('Falha ao carregar o acervo'), error);
       loadControls.forEach((control) => { control.disabled = true; });
       items = []; filtered = []; selected = null; activeConstellation = null;
       if ($('#ex-curatorial-context')) $('#ex-curatorial-context').hidden = true;
@@ -803,12 +813,12 @@
       document.body.classList.remove('ex-ground-full');
       strip.hidden = grid.hidden = constellation.hidden = true;
       strip.replaceChildren(); grid.replaceChildren(); constellation.replaceChildren();
-      $('#ex-image').textContent = requested.has('constelacao') ? 'Este percurso não está disponível na publicação atual.' : 'Não foi possível carregar os registros. Tente novamente.';
-      $('#ex-title').textContent = requested.has('constelacao') ? 'Percurso indisponível' : 'Acervo indisponível';
+      $('#ex-image').textContent = requested.has('constelacao') ? localLabel('Este percurso não está disponível na publicação atual.') : localLabel('Não foi possível carregar os registros. Tente novamente.');
+      $('#ex-title').textContent = requested.has('constelacao') ? localLabel('Percurso indisponível') : localLabel('Acervo indisponível');
       $('#ex-author').textContent = $('#ex-date').textContent = $('#ex-description').textContent = '';
       $('#ex-metadata').replaceChildren();
       $('#ex-position').textContent = '—';
-      $('#result-count').textContent = requested.has('constelacao') ? 'Percurso indisponível' : 'Falha ao carregar o acervo';
+      $('#result-count').textContent = requested.has('constelacao') ? localLabel('Percurso indisponível') : localLabel('Falha ao carregar o acervo');
       $('#clear-filters').hidden = true;
       retry.hidden = false;
     } finally {
