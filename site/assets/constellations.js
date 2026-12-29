@@ -1,6 +1,7 @@
 /* ICONOCRACIA — percursos curatoriais publicados e metadados editoriais. */
 (() => {
   'use strict';
+  const localLabel = globalThis.IconocraciaIT?.label ?? (value => value);
   const nonempty = value => typeof value === 'string' && value.trim().length > 0;
   const publicationAllowed = value => ['status', 'editorial_status', 'publication_status'].every(key => value?.[key] == null || ['published', 'approved'].includes(value[key]));
   const approvedAnalysis = value => value && typeof value === 'object' && value.status === 'approved' && publicationAllowed(value) ? value : null;
@@ -100,7 +101,7 @@
     try {
       const response = await fetch(path, { signal: controller.signal, cache: refresh ? 'reload' : 'default' });
       if (response.status === 404 && fallback !== undefined) return fallback;
-      if (!response.ok) throw new Error('Publicação indisponível: HTTP ' + response.status);
+      if (!response.ok) throw new Error(localLabel('Publicação indisponível: HTTP ') + response.status);
       return await response.json();
     } finally { clearTimeout(timeout); }
   }
@@ -110,7 +111,8 @@
       fetchJSON('data/constellations.json', [], refresh),
     ]);
     const items = publicItems(data, overlay);
-    return { items, constellations: publishedConstellations(definitions, items) };
+    const published = publishedConstellations(definitions, items);
+    return { items, constellations: globalThis.IconocraciaIT ? published.map(globalThis.IconocraciaIT.constellation) : published };
   }
   function showNavigation(constellations) {
     document.querySelectorAll('[data-constellations-link], [data-constellation-cta]').forEach(link => { link.hidden = !constellations.length; });
@@ -124,7 +126,7 @@
   function imageFor(item, lazy) {
     const frame = node('div', 'constellation-image');
     if (!item.tem_imagem) {
-      frame.append(node('p', 'ex-missing', 'Sem reprodução disponível. Consulte o arquivo de origem.'));
+      frame.append(node('p', 'ex-missing', localLabel('Sem reprodução disponível. Consulte o arquivo de origem.')));
       return frame;
     }
     const image = node('img');
@@ -136,7 +138,7 @@
       if (image.parentNode !== frame) return;
       const url = imageURL(item.imagem);
       if (!fallback && url && url !== image.getAttribute('src')) { fallback = true; image.src = url; }
-      else frame.replaceChildren(node('p', 'ex-missing', 'Reprodução indisponível. Consulte o arquivo de origem.'));
+      else frame.replaceChildren(node('p', 'ex-missing', localLabel('Reprodução indisponível. Consulte o arquivo de origem.')));
     });
     frame.append(image);
     return frame;
@@ -147,7 +149,7 @@
   if (!intro) return;
   const isEn = () => document.documentElement?.getAttribute('data-lang') === 'en';
   const biNode = (tag, className, pt, en) => {
-    const el = node(tag, className, isEn() ? en : pt);
+    const el = node(tag, className, globalThis.IconocraciaIT ? localLabel(en) : isEn() ? en : pt);
     el.setAttribute('data-pt-orig', pt);
     el.setAttribute('data-en', en);
     return el;
@@ -160,15 +162,15 @@
     intro.replaceChildren(biNode('p', 'eyebrow', 'Constelações', 'Constellations'), node('h1', '', title), node('p', '', message));
   };
   fetchJSON('data/acervo.json').then(data => {
-    if (!Array.isArray(data) || !data.every(item => item && nonempty(item.id) && typeof item.titulo === 'string' && typeof item.pais === 'string')) throw new Error('Acervo inválido');
+    if (!Array.isArray(data) || !data.every(item => item && nonempty(item.id) && typeof item.titulo === 'string' && typeof item.pais === 'string')) throw new Error(localLabel('Acervo inválido'));
     return loadContext(data);
   }).then(({ items, constellations }) => {
     showNavigation(constellations);
     const definition = requested ? constellations.find(entry => entry.slug === requested) : constellations[0];
     if (!definition) {
-      if (requested) state('Percurso indisponível', 'Este percurso não está disponível na publicação atual.');
+      if (requested) state(localLabel('Percurso indisponível'), localLabel('Este percurso não está disponível na publicação atual.'));
       else {
-        state('Nenhum percurso publicado', 'Os percursos ainda estão em revisão. As obras já publicadas podem ser consultadas no campo do acervo.');
+        state(localLabel('Nenhum percurso publicado'), localLabel('Os percursos ainda estão em revisão. As obras já publicadas podem ser consultadas no campo do acervo.'));
         const link = biNode('a', 'btn btn-primary', 'Explorar a constelação do acervo', 'Explore the collection constellation');
         link.href = 'acervo.html?visao=constelacao'; intro.append(link);
       }
@@ -184,7 +186,7 @@
       const link = node('a'); link.href = workLink(item, definition.slug);
       const figure = node('figure');
       const caption = node('figcaption');
-      caption.append(node('span', 'constellation-number', String(index + 1).padStart(2, '0')), node('h2', '', item.titulo), node('p', 'constellation-meta', `${item.pais} · ${item.data}`));
+      caption.append(node('span', 'constellation-number', String(index + 1).padStart(2, '0')), node('h2', '', item.titulo), node('p', 'constellation-meta', `${localLabel(item.pais)} · ${item.data}`));
       const analysis = approvedAnalysis(item.analise_publica);
       if (analysis?.summary || item.descricao) caption.append(node('p', '', analysis?.summary || item.descricao));
       caption.append(biNode('span', 'constellation-open', 'Abrir ficha →', 'Open record →'));
@@ -195,5 +197,5 @@
       if (!entry) continue;
       const link = node('a', '', prefix + entry.title + suffix); link.href = `constelacoes.html?slug=${encodeURIComponent(entry.slug)}`; switcher.append(link);
     }
-  }).catch(() => state('Percurso indisponível', 'Não foi possível carregar as constelações. Recarregue a página para tentar novamente.'));
+  }).catch(() => state(localLabel('Percurso indisponível'), localLabel('Não foi possível carregar as constelações. Recarregue a página para tentar novamente.')));
 })();

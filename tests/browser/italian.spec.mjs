@@ -1,0 +1,57 @@
+import { test, expect } from '@playwright/test';
+
+test.beforeEach(async ({ page }) => {
+  await page.route(/^https?:\/\/(?!127\.0\.0\.1)/, route => route.abort());
+});
+
+test('Italian route takes precedence over a stored English preference', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('iconocracia-lang', 'en'));
+  await page.goto('/it/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+  await expect(page.locator('#atlas-lens')).toContainText('REGIMI INTERPRETATIVI');
+  await page.locator('#night-toggle').click();
+  await expect(page.locator('#night-toggle')).toHaveAttribute('aria-label', /Passa alla modalità/);
+  await expect(page.locator('a[href="/it/presentazione"]')).toHaveCount(1);
+});
+
+test('Italian filters preserve the thesis scope across editions', async ({ page }) => {
+  await page.goto('/it/acervo?recorte=tese');
+  const count = page.locator('#result-count');
+  await expect(count).toContainText('53 di 337 schede');
+  await expect(page.locator('#f-pais option[value="Brasil"]')).toHaveText('Brasile');
+  await expect(page.locator('#ex-metadata')).toContainText('Filtro della tesi');
+  await page.locator('a.ex-lang[hreflang="en"]').click();
+  await expect(page.locator('#result-count')).toContainText('53 of 337 records');
+  await page.locator('a.ex-lang[hreflang="it"]').click();
+  await expect(count).toContainText('53 di 337 schede');
+});
+
+test('Italian curatorial text, research links and timeline', async ({ page }) => {
+  await page.goto('/it/constelacoes');
+  await expect(page.locator('#constellation-intro')).toContainText('Due appelli della nazione');
+  await expect(page.locator('#constellation-items')).toContainText('Apri la scheda');
+  await page.goto('/it/sobre');
+  await expect(page.locator('.rl-list')).toContainText('Riscontro empirico');
+  await expect(page.locator('.cm-btn').first()).toContainText('Contratto sessuale visivo');
+  await page.goto('/it/marmore-a-margem');
+  await expect(page.locator('.lm-tabs')).toContainText('Atto I · Impero');
+  await expect(page.locator('.lm-track--law')).toContainText('PIANO NORMATIVO');
+});
+
+test('Italian plates retain the Latin-only variant and downloadable captions', async ({ page, request }) => {
+  await page.goto('/it/nachleben');
+  const img = page.locator('.plate-card img').first();
+  await expect(img).toHaveAttribute('src', /-italiano-/);
+  const response = await request.get(await img.getAttribute('src'));
+  expect(await response.text()).toContain('Dall’immagine, la mente.');
+  await page.locator('#btn-lang-lat').click();
+  await expect(img).toHaveAttribute('src', /-latin-/);
+});
+
+test('Italian Foundry displays the ten levers without changing the manifest', async ({ page }) => {
+  await page.goto('/it/jogo');
+  await expect(page.locator('#jogo-alavancas button')).toHaveCount(10);
+  await expect(page.locator('#jogo-alavancas')).toContainText('disincorporazione');
+  await expect(page.locator('#jogo-etapa-nome')).toHaveText('Fondativo');
+  await expect(page.locator('#jogo-acao')).toHaveText('AVVIA LA FONDERIA');
+});
