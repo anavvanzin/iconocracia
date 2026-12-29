@@ -41,6 +41,7 @@ test('English clean routes serve native English HTML with editorial cache', asyn
       );
       const html = await response.text();
       assert.match(html, /<html[^>]*\blang="en"/, `${testPath} must have lang="en"`);
+      assert.match(html, /<html[^>]*\bdata-lang="en"/, `${testPath} must have data-lang="en"`);
       assert.ok(html.includes(marker), `${testPath} must contain marker "${marker}"`);
     }
   }
