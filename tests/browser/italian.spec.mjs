@@ -14,6 +14,16 @@ test('Italian route takes precedence over a stored English preference', async ({
   await expect(page.locator('a[href="/it/presentazione"]')).toHaveCount(1);
 });
 
+test('Italian 404 shows the message and both recovery links in Italian', async ({ page }) => {
+  const response = await page.goto('/it/inesistente');
+  expect(response.status()).toBe(404);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'it');
+  const main = page.getByRole('main');
+  await expect(main.getByRole('heading', { level: 1 })).toHaveText('Questa pagina non esiste.', { useInnerText: true });
+  await expect(main.getByRole('link', { name: 'Esplora l’archivio', exact: true })).toHaveAttribute('href', '/it/acervo');
+  await expect(main.getByRole('link', { name: 'Torna alla pagina iniziale', exact: true })).toHaveAttribute('href', '/it/');
+});
+
 test('Italian filters preserve the thesis scope across editions', async ({ page }) => {
   await page.goto('/it/acervo?recorte=tese');
   const count = page.locator('#result-count');
