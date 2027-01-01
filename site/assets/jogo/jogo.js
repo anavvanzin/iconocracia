@@ -23,7 +23,7 @@ import {
   tick,
 } from './press.js';
 import { carregarManifesto, agruparPorEtapa, lotePorId, posicaoDe } from './levels.js?v=20261229-it';
-import { criarRender } from './render.js?v=20261229-it';
+import { criarRender } from './render.js?v=20270101-it';
 import { criarAudio, criarEfeitos } from './fx.js';
 
 const CHAVE_PROGRESSO = 'iconocracia:fundicao:v1';

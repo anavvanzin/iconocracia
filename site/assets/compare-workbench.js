@@ -208,7 +208,7 @@
 
         const meta = node('dl', 'ex-compare-dl');
         const rows = [
-          [tr('País e data', 'Country & date'), [localLabel(item.pais), item.data].filter(Boolean).join(', ')],
+          [tr('País e data', 'Country & date'), [localLabel(item.pais), localLabel(item.data)].filter(Boolean).join(', ')],
           [tr('Suporte', 'Medium'), localLabel(item.suporte) || '—'],
           [tr('Filtro da tese', 'Thesis filter'), inThesisStrand(item) ? tr('Mármore à Margem (1822–1922)', 'Mármore à Margem (1822–1922)') : tr('Fora do filtro · Mnemosyne Viva', 'Outside the filter · Mnemosyne Viva')],
           [tr('Classificação catalogada', 'Catalogued classification'), classificationLabel(item.regime)],
@@ -221,9 +221,11 @@
         if (item.motivos?.length) {
           meta.append(node('dt', '', tr('Motivos', 'Motifs')));
           const dd = node('dd', 'ex-chip-list');
-          item.motivos.forEach((m) => {
-            const isShared = shared.has(norm(m));
-            const chip = node('span', isShared ? 'ex-chip ex-chip--shared' : 'ex-chip', m);
+          // Determine overlap from catalog terms before grouping identical translations.
+          const sharedLabels = new Set(item.motivos.filter(m => shared.has(norm(m))).map(localLabel));
+          new Set(item.motivos.map(localLabel)).forEach((label) => {
+            const isShared = sharedLabels.has(label);
+            const chip = node('span', isShared ? 'ex-chip ex-chip--shared' : 'ex-chip', label);
             if (isShared) chip.title = tr('Motivo compartilhado nesta montagem', 'Shared motif in this montage');
             dd.append(chip);
           });

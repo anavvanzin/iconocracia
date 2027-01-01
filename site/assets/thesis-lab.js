@@ -176,7 +176,7 @@
         }
         const cap = node('figcaption');
         cap.append(
-          node('span', 'lm-card-meta', `${item.id} · ${item.data || 's.d.'}`),
+          node('span', 'lm-card-meta', `${item.id} · ${localLabel(item.data) || 's.d.'}`),
           node('strong', '', shortTitle(item)),
           node('span', 'pill regime', localLabel(item.regime) || '—'),
         );
@@ -318,7 +318,7 @@
           }
           const cap = node('figcaption');
           cap.append(
-            node('span', 'lm-card-meta', `${item.id} · ${localLabel(item.pais)}, ${item.data || 's.d.'}`),
+            node('span', 'lm-card-meta', `${item.id} · ${localLabel(item.pais)}, ${localLabel(item.data) || 's.d.'}`),
             node('strong', '', shortTitle(item)),
           );
           fig.append(cap);

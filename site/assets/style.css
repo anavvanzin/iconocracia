@@ -1310,6 +1310,7 @@ button:disabled { cursor:default; opacity:.4; }
   align-self:center; margin-top:-2px;
 }
 .dossier-num::before { content:"DOSSIÊ "; letter-spacing:.12em; }
+html[lang="it"] .dossier-num::before { content:"DOSSIER "; }
 
 /* Filetes verticais (1px, tinta a baixa opacidade) entre colunas de dossiês
    e de cartões de conceitos — o separador arquivístico de colunas. */
