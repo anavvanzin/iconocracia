@@ -308,7 +308,7 @@
       frame.setAttribute('aria-pressed', String(selected?.id === item.id));
       frame.setAttribute('aria-label', localLabel('Selecionar ') + item.titulo);
       const image = node('span', 'ex-frame-image'); reproduce(item, image, true);
-      frame.append(image, node('span', 'ex-frame-cap', String(i + 1).padStart(2, '0') + ' / ' + shortTitle(item) + ' · ' + localLabel(item.pais) + ', ' + item.data));
+      frame.append(image, node('span', 'ex-frame-cap', String(i + 1).padStart(2, '0') + ' / ' + shortTitle(item) + ' · ' + localLabel(item.pais) + ', ' + localLabel(item.data)));
       frame.addEventListener('click', () => select(item));
       grid.append(frame);
     });
@@ -343,7 +343,7 @@
       frame.setAttribute('aria-pressed', String(selected?.id === item.id));
       frame.setAttribute('aria-label', localLabel('Abrir ficha de ') + item.titulo);
       const image = node('span', 'ex-star-image'); reproduce(item, image, true);
-      frame.append(image, node('span', 'ex-frame-cap', String(i + 1).padStart(2, '0') + ' / ' + shortTitle(item) + ' · ' + localLabel(item.pais) + ', ' + item.data));
+      frame.append(image, node('span', 'ex-frame-cap', String(i + 1).padStart(2, '0') + ' / ' + shortTitle(item) + ' · ' + localLabel(item.pais) + ', ' + localLabel(item.data)));
       frame.addEventListener('click', () => { select(item); openRecord(); });
       field.append(frame);
     });
@@ -356,7 +356,7 @@
       button.type = 'button'; button.dataset.id = item.id;
       button.setAttribute('aria-label', localLabel('Selecionar ') + item.titulo);
       const frame = node('span', 'ex-thumb-image'); reproduce(item, frame, true);
-      button.append(frame, node('span', 'ex-thumb-title', shortTitle(item)), node('span', 'ex-thumb-meta', localLabel(item.pais) + ', ' + item.data));
+      button.append(frame, node('span', 'ex-thumb-title', shortTitle(item)), node('span', 'ex-thumb-meta', localLabel(item.pais) + ', ' + localLabel(item.data)));
       button.addEventListener('click', () => select(item));
       strip.append(button);
     });
@@ -458,12 +458,12 @@
     // A imagem do palco é o LCP da página — prioridade alta (insight LCPDiscovery).
     $('#ex-image img')?.setAttribute('fetchpriority', 'high');
     $('#ex-title').textContent = shortTitle(selected);
-    $('#ex-author').textContent = selected.autoria || localLabel('Autoria não informada');
-    $('#ex-date').textContent = localLabel(selected.pais) + ', ' + selected.data;
+    $('#ex-author').textContent = localLabel(selected.autoria) || localLabel('Autoria não informada');
+    $('#ex-date').textContent = localLabel(selected.pais) + ', ' + localLabel(selected.data);
     // A descrição extensa e a citação são preservadas integralmente na ficha.
-    $('#ex-description').textContent = selected.instituicao || localLabel('Instituição não informada');
+    $('#ex-description').textContent = localLabel(selected.instituicao) || localLabel('Instituição não informada');
     $('#ex-source').href = selected.fonte_url || '';
-    const docLayer = [[tr('País', 'Country'), localLabel(selected.pais)], [tr('Data', 'Date'), selected.data], [tr('Tipo de obra', 'Work type'), localLabel(typeOf(selected))], [tr('Suporte', 'Medium'), localLabel(selected.suporte)]];
+    const docLayer = [[tr('País', 'Country'), localLabel(selected.pais)], [tr('Data', 'Date'), localLabel(selected.data)], [tr('Tipo de obra', 'Work type'), localLabel(typeOf(selected))], [tr('Suporte', 'Medium'), localLabel(selected.suporte)]];
     const readLayer = [
       [tr('Filtro da tese', 'Thesis filter'), inThesisStrand(selected) ? tr('Mármore à Margem · Brasil (1822–1922)', 'Mármore à Margem · Brazil (1822–1922)') : tr('Fora do filtro · atlas Mnemosyne Viva', 'Outside the filter · Mnemosyne Viva atlas')],
       [tr('Classificação catalogada', 'Cataloged classification'), classificationLabel(selected.regime)],
@@ -541,14 +541,14 @@
       );
       for (const [label, value] of [
         [tr('Registro', 'Record ID'), selected.id],
-        [tr('Autoria', 'Authorship'), selected.autoria],
+        [tr('Autoria', 'Authorship'), localLabel(selected.autoria)],
         [tr('País', 'Country'), localLabel(selected.pais)],
-        [tr('Data', 'Date'), selected.data],
-        [tr('Instituição', 'Institution'), selected.instituicao],
+        [tr('Data', 'Date'), localLabel(selected.data)],
+        [tr('Instituição', 'Institution'), localLabel(selected.instituicao)],
         [tr('Suporte', 'Medium'), localLabel(selected.suporte)],
         [tr('Direitos', 'Rights'), localLabel(selected.direitos)],
-        [tr('Crédito da reprodução', 'Reproduction credit'), selected.credito],
-        [tr('Nota curatorial', 'Curatorial note'), selected.notas_curatoriais],
+        [tr('Crédito da reprodução', 'Reproduction credit'), localLabel(selected.credito)],
+        [tr('Nota curatorial', 'Curatorial note'), localLabel(selected.notas_curatoriais)],
         [tr('Citação', 'Citation'), selected.citacao],
       ]) {
         if (value) docList.append(node('dt', '', label), node('dd', '', value));
@@ -579,7 +579,7 @@
       for (const [label, value] of [
         [tr('Filtro da tese', 'Thesis filter'), inThesisStrand(selected) ? tr('Mármore à Margem · Brasil (1822–1922)', 'Mármore à Margem · Brazil (1822–1922)') : tr('Fora do filtro · atlas Mnemosyne Viva', 'Outside the filter · Mnemosyne Viva atlas')],
         [tr('Classificação catalogada', 'Cataloged classification'), classificationLabel(selected.regime)],
-        [tr('Descrição', 'Description'), selected.descricao],
+        [tr('Descrição', 'Description'), selected.descricao === selected.titulo ? selected.titulo : localLabel(selected.descricao)],
       ]) {
         if (value) readList.append(node('dt', '', label), node('dd', '', value));
       }
@@ -587,7 +587,8 @@
       if (selected.motivos?.length) {
         readList.append(node('dt', '', tr('Motivos (clique para filtrar)', 'Motifs (click to filter)')));
         const dd = node('dd', 'ex-chip-list');
-        selected.motivos.forEach((motif) => {
+        // Different catalog terms can share one translated label (Justiça / Justice).
+        new Set(selected.motivos.map(localLabel)).forEach((motif) => {
           const chip = node('button', 'ex-chip ex-chip--interactive', motif);
           chip.type = 'button';
           chip.addEventListener('click', () => {
@@ -612,11 +613,8 @@
         if (pan.pre_iconographic?.length) {
           panBox.append(node('h3', '', tr('Nível 1 · Pré-iconográfico (motivos observados)', 'Level 1 · Pre-iconographic (observed motifs)')));
           const preList = node('div', 'ex-chip-list');
-          pan.pre_iconographic.forEach((m) => {
-            if (!m?.motif) return;
-            const chip = node('span', 'ex-chip', m.motif);
-            preList.append(chip);
-          });
+          const motifs = pan.pre_iconographic.map(m => m?.motif).filter(Boolean).map(localLabel);
+          new Set(motifs).forEach(motif => preList.append(node('span', 'ex-chip', motif)));
           panBox.append(preList);
         }
 
@@ -625,7 +623,7 @@
           const codeList = node('div', 'ex-chip-list');
           pan.codes.forEach((c) => {
             if (!c?.notation) return;
-            const a = node('a', 'ex-chip ex-chip--code', `${c.notation}${c.label ? ' · ' + c.label : ''}`);
+            const a = node('a', 'ex-chip ex-chip--code', `${c.notation}${c.label ? ' · ' + localLabel(c.label) : ''}`);
             a.href = 'https://iconclass.org/' + encodeURIComponent(c.notation);
             a.target = '_blank';
             a.rel = 'noopener';
@@ -776,9 +774,9 @@
       const aliases = globalThis.IconocraciaArchiveTerms ?? {};
       const regimes = { Fundacional: 'Foundational', Normativo: 'Normative', Militar: 'Military', 'Contra-alegoria': 'Counter-allegory' };
       items.forEach((item) => {
-        const terms = [item.pais, item.suporte, typeOf(item), item.regime];
+        const terms = [item.pais, item.suporte, typeOf(item), item.regime, ...(item.motivos || [])];
         item._hay = normalize([
-          item.id, item.titulo, item.autoria, item.data, item.instituicao, ...(item.motivos || []),
+          item.id, item.titulo, item.autoria, item.data, item.instituicao,
           ...terms, ...terms.map(term => Object.hasOwn(aliases, term) ? aliases[term] : ''),
           regimes[item.regime] || '',
         ].join(' '));

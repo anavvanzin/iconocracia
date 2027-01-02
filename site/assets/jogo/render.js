@@ -219,11 +219,11 @@ export function criarRender(refs) {
     corpo.append(cabecalho);
 
     if (lote.nota_escopo) {
-      const nota = elemento('p', 'jogo-dossie__escopo', lote.nota_escopo);
+      const nota = elemento('p', 'jogo-dossie__escopo', localLabel(lote.nota_escopo));
       corpo.append(nota);
     }
     if (lote.descricao) {
-      corpo.append(elemento('p', 'jogo-dossie__descricao', lote.descricao));
+      corpo.append(elemento('p', 'jogo-dossie__descricao', localLabel(lote.descricao)));
     }
 
     const matriz = elemento('section', 'jogo-dossie__secao');
@@ -282,9 +282,9 @@ export function criarRender(refs) {
     cod.append(linhaDeDado(localLabel('Codificador'), lote.codificacao.coded_by || '—'));
     cod.append(linhaDeDado(localLabel('Data'), lote.codificacao.coded_at || '—'));
     if (lote.codificacao.regime_justificativa) {
-      cod.append(linhaDeDado(localLabel('Justificativa do regime'), lote.codificacao.regime_justificativa));
+      cod.append(linhaDeDado(localLabel('Justificativa do regime'), localLabel(lote.codificacao.regime_justificativa)));
     }
-    if (lote.codificacao.notas) cod.append(linhaDeDado(localLabel('Notas'), lote.codificacao.notas));
+    if (lote.codificacao.notas) cod.append(linhaDeDado(localLabel('Notas'), localLabel(lote.codificacao.notas)));
     codificacao.append(cod);
     corpo.append(codificacao);
   }
